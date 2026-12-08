@@ -1053,8 +1053,18 @@ export default function AdminDashboardClient() {
           <div className="space-y-8">
             {/* Edit Pricing Plans */}
             <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-[#0B1F3A]">Edit Pricing Plans</h2>
-              <div className="mt-4 grid gap-4 md:grid-cols-3">
+              <h2 className="text-lg font-bold text-[#0B1F3A]">
+                {cms.plans.length === 1 ? "Edit Pricing Plan" : "Edit Pricing Plans"}
+              </h2>
+              <div
+                className={
+                  cms.plans.length === 1
+                    ? "mt-4 max-w-md"
+                    : cms.plans.length === 2
+                    ? "mt-4 grid gap-4 md:grid-cols-2"
+                    : "mt-4 grid gap-4 md:grid-cols-3"
+                }
+              >
                 {cms.plans.map((plan) => (
                   <PlanEditorCard key={plan.id} plan={plan} onSave={handleSavePlan} />
                 ))}
