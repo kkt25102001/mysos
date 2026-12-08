@@ -156,6 +156,18 @@ export async function getDb(): Promise<DbInterface> {
 
   // 2. Check OpenNext Cloudflare context if running on Cloudflare Workers
   try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const ctx = await getCloudflareContext({ async: true });
+    const d1 = (ctx?.env as { DB?: DbInterface } | undefined)?.DB;
+    if (d1 && typeof d1.prepare === "function") {
+      return d1;
+    }
+  } catch {
+    // Ignore when running outside Cloudflare Workers (e.g. local Node.js / build time)
+  }
+
+  // 3. Check process.env.DB fallback
+  try {
     const cfEnv = (globalThis as unknown as { process?: { env?: { DB?: DbInterface } } }).process?.env;
     if (cfEnv?.DB && typeof cfEnv.DB.prepare === "function") {
       return cfEnv.DB;

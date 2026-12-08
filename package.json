@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "opennextjs-cloudflare build",
+    "build:next": "next build",
+    "preview": "opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
@@ -12,6 +15,7 @@
     "test:e2e": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.0.0",
     "bcryptjs": "^3.0.2",
     "jspdf": "^2.5.2",
     "lucide-react": "^0.475.0",
