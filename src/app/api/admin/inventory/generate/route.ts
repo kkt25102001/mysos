@@ -8,6 +8,7 @@ import {
   buildPublicQrUrl,
   generateActivationPin,
   generateUniqueQrUid,
+  getRequestOrigin,
   hashActivationPin,
 } from "@/lib/qr";
 
@@ -55,7 +56,7 @@ export async function POST(req: NextRequest) {
     for (let i = 0; i < parsed.data.quantity; i++) {
       const serialNumber = `SEQ-STK-${String(nextSeq++).padStart(6, "0")}`;
       const qrUid = await generateUniqueQrUid(db);
-      const qrUrl = buildPublicQrUrl(qrUid, req.nextUrl.origin);
+      const qrUrl = buildPublicQrUrl(qrUid, getRequestOrigin(req));
       const pin = generateActivationPin();
       const pinHash = await hashActivationPin(pin);
 

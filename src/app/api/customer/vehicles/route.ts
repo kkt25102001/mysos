@@ -3,7 +3,7 @@ import { assertCsrf, jsonError, jsonOk } from "@/lib/api-helpers";
 import { getCustomerSession } from "@/lib/auth";
 import { getCustomerEntitlement } from "@/lib/customer-helpers";
 import { execute, getDb, queryOne } from "@/lib/db";
-import { buildPublicQrUrl, generateUniqueQrUid } from "@/lib/qr";
+import { buildPublicQrUrl, generateUniqueQrUid, getRequestOrigin } from "@/lib/qr";
 import { vehicleCreateSchema } from "@/lib/validation";
 
 export async function POST(req: NextRequest) {
@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
     const vehicleId = vRes.last_row_id!;
 
     const qrUid = await generateUniqueQrUid(db);
-    const qrUrl = buildPublicQrUrl(qrUid, req.nextUrl.origin);
+    const qrUrl = buildPublicQrUrl(qrUid, getRequestOrigin(req));
     const status = entitlement.isPaymentVerified ? "active" : "pending";
     const activatedAt = entitlement.isPaymentVerified ? new Date().toISOString() : null;
 

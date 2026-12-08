@@ -3,7 +3,7 @@ import { jsonError, jsonOk } from "@/lib/api-helpers";
 import { getCustomerSession } from "@/lib/auth";
 import { getCustomerEntitlement } from "@/lib/customer-helpers";
 import { getDb, queryAll, queryOne } from "@/lib/db";
-import { buildPublicQrUrl, generateQrDataUrl, generateQrSvg } from "@/lib/qr";
+import { buildPublicQrUrl, generateQrDataUrl, generateQrSvg, getRequestOrigin } from "@/lib/qr";
 
 export async function GET(req: NextRequest) {
   try {
@@ -70,7 +70,7 @@ export async function GET(req: NextRequest) {
         let qrDataUrl = "";
         let effectiveUrl = "";
         if (qr) {
-          effectiveUrl = buildPublicQrUrl(qr.qr_uid, req.nextUrl.origin);
+          effectiveUrl = buildPublicQrUrl(qr.qr_uid, getRequestOrigin(req));
           qrSvg = await generateQrSvg(effectiveUrl);
           qrDataUrl = await generateQrDataUrl(effectiveUrl);
         }

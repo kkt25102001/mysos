@@ -3,7 +3,7 @@ import { z } from "zod";
 import { assertCsrf, jsonError, jsonOk } from "@/lib/api-helpers";
 import { getAdminSession } from "@/lib/auth";
 import { execute, getDb, queryOne } from "@/lib/db";
-import { buildPublicQrUrl, generateUniqueQrUid } from "@/lib/qr";
+import { buildPublicQrUrl, generateUniqueQrUid, getRequestOrigin } from "@/lib/qr";
 
 const schema = z.object({
   action: z.enum(["activate", "deactivate", "regenerate"]),
@@ -72,7 +72,7 @@ export async function POST(
 
     // Regenerate new random QR UID
     const newUid = await generateUniqueQrUid(db);
-    const newUrl = buildPublicQrUrl(newUid, req.nextUrl.origin);
+    const newUrl = buildPublicQrUrl(newUid, getRequestOrigin(req));
     await execute(
       db,
       `UPDATE qr_codes

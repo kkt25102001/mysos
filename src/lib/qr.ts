@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
+import { NextRequest } from "next/server";
 import QRCode from "qrcode";
 import { DbInterface, queryOne } from "./db";
 
@@ -76,6 +77,18 @@ export function verifyActivationToken(token: string, expectedQrUid: string): boo
   const b = Buffer.from(expectedSig, "utf8");
   if (a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
+}
+
+export function getRequestOrigin(req: NextRequest): string {
+  const forwardedHost = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  const forwardedProto =
+    req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+    req.nextUrl.protocol.replace(":", "") ||
+    "http";
+  if (forwardedHost) {
+    return `${forwardedProto}://${forwardedHost}`;
+  }
+  return req.nextUrl.origin;
 }
 
 export function getAppBaseUrl(requestOrigin?: string): string {

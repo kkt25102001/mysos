@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { jsonError, jsonOk } from "@/lib/api-helpers";
 import { createSession, hashPassword, setSessionCookie } from "@/lib/auth";
 import { execute, getDb, queryOne } from "@/lib/db";
-import { buildPublicQrUrl, generateUniqueQrUid } from "@/lib/qr";
+import { buildPublicQrUrl, generateUniqueQrUid, getRequestOrigin } from "@/lib/qr";
 import { checkRateLimit, getClientIp, hashIp } from "@/lib/rate-limit";
 import { ensureSeeded } from "@/lib/seed";
 import { registerSchema } from "@/lib/validation";
@@ -182,7 +182,7 @@ export async function POST(req: NextRequest) {
     }
 
     const qrUid = await generateUniqueQrUid(db);
-    const qrUrl = buildPublicQrUrl(qrUid, req.nextUrl.origin);
+    const qrUrl = buildPublicQrUrl(qrUid, getRequestOrigin(req));
     await execute(
       db,
       `INSERT INTO qr_codes (qr_uid, vehicle_id, user_id, status, qr_url)

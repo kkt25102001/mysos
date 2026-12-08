@@ -4,7 +4,7 @@ import { assertCsrf, jsonError, jsonOk } from "@/lib/api-helpers";
 import { getAdminSession } from "@/lib/auth";
 import { ORDER_STATUSES } from "@/lib/constants";
 import { execute, getDb, queryAll, queryOne } from "@/lib/db";
-import { buildPublicQrUrl, generateUniqueQrUid } from "@/lib/qr";
+import { buildPublicQrUrl, generateUniqueQrUid, getRequestOrigin } from "@/lib/qr";
 
 const patchSchema = z.object({
   order_status: z.enum(ORDER_STATUSES).optional(),
@@ -104,7 +104,7 @@ export async function PATCH(
 
         if (!qr) {
           const qrUid = await generateUniqueQrUid(db);
-          const qrUrl = buildPublicQrUrl(qrUid, req.nextUrl.origin);
+          const qrUrl = buildPublicQrUrl(qrUid, getRequestOrigin(req));
           await execute(
             db,
             `INSERT INTO qr_codes (qr_uid, vehicle_id, user_id, status, qr_url, activated_at)

@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { jsonError, jsonOk } from "@/lib/api-helpers";
 import { getAdminSession } from "@/lib/auth";
 import { getDb, queryAll } from "@/lib/db";
-import { buildPublicQrUrl, generateQrDataUrl, generateQrSvg } from "@/lib/qr";
+import { buildPublicQrUrl, generateQrDataUrl, generateQrSvg, getRequestOrigin } from "@/lib/qr";
 
 export async function GET(req: NextRequest) {
   try {
@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
 
     const qrs = await Promise.all(
       rows.map(async (row) => {
-        const effectiveUrl = buildPublicQrUrl(row.qr_uid, req.nextUrl.origin);
+        const effectiveUrl = buildPublicQrUrl(row.qr_uid, getRequestOrigin(req));
         return {
           ...row,
           qr_url: effectiveUrl,
