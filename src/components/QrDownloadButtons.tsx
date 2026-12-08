@@ -43,10 +43,10 @@ export default function QrDownloadButtons({
     ctx.fillStyle = "#0B1F3A";
     ctx.fillRect(0, 0, canvas.width, 185);
 
-    ctx.fillStyle = "#10B981";
+    ctx.fillStyle = "#EF4444";
     ctx.font = "bold 40px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("MYSOS", canvas.width / 2, 62);
+    ctx.fillText("AlertRide", canvas.width / 2, 62);
 
     ctx.fillStyle = "#E2E8F0";
     ctx.font = "bold 20px sans-serif";
@@ -65,23 +65,23 @@ export default function QrDownloadButtons({
       ctx.fillText(`${vehicleModel} • ${registrationNumber}`, canvas.width / 2, 745);
 
       // Subtle Powered by footer
-      ctx.fillStyle = "#F1F5F9";
+      ctx.fillStyle = "#FEF2F2";
       ctx.fillRect(40, 795, canvas.width - 80, 95);
 
-      ctx.fillStyle = "#475569";
+      ctx.fillStyle = "#0B1F3A";
       ctx.font = "600 18px sans-serif";
-      ctx.fillText("Powered by MYSOS - 9408924916", canvas.width / 2, 838);
+      ctx.fillText("Powered by AlertRide - 9408924916", canvas.width / 2, 838);
 
-      ctx.fillStyle = "#059669";
+      ctx.fillStyle = "#DC2626";
       ctx.font = "600 15px sans-serif";
-      ctx.fillText("No App Needed • Scan With Any Phone Camera", canvas.width / 2, 868);
+      ctx.fillText("Scan • Connect • Get Help", canvas.width / 2, 868);
 
       ctx.strokeStyle = "#CBD5E1";
       ctx.lineWidth = 6;
       ctx.strokeRect(3, 3, canvas.width - 6, canvas.height - 6);
 
       const link = document.createElement("a");
-      link.download = `MYSOS-QR-${qrUid}.png`;
+      link.download = `AlertRide-QR-${qrUid}.png`;
       link.href = canvas.toDataURL("image/png");
       document.body.appendChild(link);
       link.click();
@@ -112,10 +112,10 @@ export default function QrDownloadButtons({
     doc.roundedRect(12, 12, pageW - 24, 38, 5, 5, "F");
     doc.rect(12, 36, pageW - 24, 14, "F");
 
-    doc.setTextColor(16, 185, 129);
+    doc.setTextColor(239, 68, 68);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(14);
-    doc.text("MYSOS", pageW / 2, 22, { align: "center" });
+    doc.text("AlertRide", pageW / 2, 22, { align: "center" });
 
     doc.setTextColor(226, 232, 240);
     doc.setFontSize(9.5);
@@ -137,16 +137,16 @@ export default function QrDownloadButtons({
     // Subtle Powered by footer
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
-    doc.setTextColor(71, 85, 105);
-    doc.text("Powered by MYSOS - 9408924916", pageW / 2, 171, { align: "center" });
+    doc.setTextColor(11, 31, 58);
+    doc.text("Powered by AlertRide - 9408924916", pageW / 2, 171, { align: "center" });
 
     doc.setFontSize(8);
-    doc.setTextColor(5, 150, 105);
-    doc.text("No App Needed • Scan With Any Phone Camera", pageW / 2, 179, {
+    doc.setTextColor(220, 38, 38);
+    doc.text("Scan • Connect • Get Help", pageW / 2, 179, {
       align: "center",
     });
 
-    doc.save(`MYSOS-QR-${qrUid}.pdf`);
+    doc.save(`AlertRide-QR-${qrUid}.pdf`);
   }
 
   return (
@@ -157,7 +157,7 @@ export default function QrDownloadButtons({
         onClick={handleDownloadPng}
         className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0B1F3A] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#132d52] disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
       >
-        <Download className="h-3.5 w-3.5 text-emerald-400" />
+        <Download className="h-3.5 w-3.5 text-red-400" />
         Download PNG
       </button>
       <button
@@ -166,7 +166,7 @@ export default function QrDownloadButtons({
         onClick={handleDownloadPdf}
         className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1F3A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
       >
-        <FileText className="h-3.5 w-3.5 text-emerald-600" />
+        <FileText className="h-3.5 w-3.5 text-red-600" />
         Download PDF
       </button>
     </div>

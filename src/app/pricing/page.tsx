@@ -14,7 +14,7 @@ export default async function PricingPage() {
       <main className="flex-1 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+            <p className="text-xs font-bold uppercase tracking-widest text-red-600">
               Pricing Plans
             </p>
             <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl">

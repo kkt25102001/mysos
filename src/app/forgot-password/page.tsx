@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
       <Navbar />
       <main className="flex flex-1 items-center justify-center px-4 py-14">
         <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-600">
             <ShieldCheck className="h-4 w-4" /> Account Recovery
           </div>
           <h1 className="mt-2 text-2xl font-extrabold text-[#0B1F3A]">Reset Your Password</h1>
@@ -83,7 +83,7 @@ export default function ForgotPasswordPage() {
                 value={form.identifier}
                 onChange={(e) => setForm({ ...form, identifier: e.target.value })}
                 placeholder="9876543210 or you@example.com"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-red-600"
               />
             </div>
 
@@ -99,7 +99,7 @@ export default function ForgotPasswordPage() {
                   setForm({ ...form, registration_number: e.target.value.toUpperCase() })
                 }
                 placeholder="GJ01AB1234"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase outline-none focus:border-emerald-500"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm uppercase outline-none focus:border-red-600"
               />
             </div>
 
@@ -113,7 +113,7 @@ export default function ForgotPasswordPage() {
                 value={form.contact_mobile}
                 onChange={(e) => setForm({ ...form, contact_mobile: e.target.value })}
                 placeholder="Family contact mobile you saved"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-red-600"
               />
             </div>
 
@@ -128,7 +128,7 @@ export default function ForgotPasswordPage() {
                 value={form.new_password}
                 onChange={(e) => setForm({ ...form, new_password: e.target.value })}
                 placeholder="Enter new password"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-red-600"
               />
             </div>
 
@@ -137,14 +137,14 @@ export default function ForgotPasswordPage() {
               disabled={loading}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1F3A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#132d52] disabled:opacity-60"
             >
-              <KeyRound className="h-4 w-4 text-emerald-400" />
+              <KeyRound className="h-4 w-4 text-red-400" />
               {loading ? "Resetting..." : "Verify & Reset Password"}
             </button>
           </form>
 
           <p className="mt-6 text-center text-sm text-slate-600">
             Remembered your password?{" "}
-            <Link href="/login" className="font-semibold text-emerald-600 hover:underline">
+            <Link href="/login" className="font-semibold text-red-600 hover:underline">
               Back to Login
             </Link>
           </p>

@@ -18,7 +18,7 @@ export async function GET() {
     const coupons = await queryAll(db, "SELECT * FROM coupons ORDER BY id DESC");
     const settingRows = await queryAll<{ setting_key: string; setting_value: string }>(
       db,
-      "SELECT setting_key, setting_value FROM website_settings"
+      "SELECT setting_key, setting_value FROM website_settings WHERE setting_key NOT LIKE 'seed_%'"
     );
 
     const settings: Record<string, string> = {};

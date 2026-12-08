@@ -13,7 +13,7 @@ export default function TermsPage() {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-[#0B1F3A]">1. Emergency Assistance Purpose</h2>
             <p className="text-sm leading-relaxed">
-              Smart Emergency QR provides a voluntary emergency contact display service for vehicle
+              AlertRide provides a voluntary emergency contact display service for vehicle
               owners. It is not a substitute for official emergency responders. In any medical,
               fire, or road emergency, always dial 112 / 100 / 108 immediately.
             </p>

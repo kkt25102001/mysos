@@ -30,18 +30,18 @@ export async function ensureSeeded(): Promise<void> {
         );
       }
 
-      // One-time idempotent migration for single ₹349 plan + Khushi Tanna UPI QR settings
-      const v3Flag = await queryOne<{ setting_value: string }>(
+      // One-time idempotent migration for AlertRide brand + single ₹349 plan + UPI QR settings
+      const v4Flag = await queryOne<{ setting_value: string }>(
         db,
-        "SELECT setting_value FROM website_settings WHERE setting_key = 'seed_mysos_v3'"
+        "SELECT setting_value FROM website_settings WHERE setting_key = 'seed_alertride_v4'"
       );
 
-      if (!v3Flag) {
+      if (!v4Flag) {
         await execute(
           db,
           `UPDATE plans
-           SET name = 'MYSOS SMART QR',
-               description = 'Complete MYSOS emergency QR protection for your vehicle with instant PNG & PDF download.',
+           SET name = 'AlertRide SMART QR',
+               description = 'Complete AlertRide emergency QR protection for your vehicle with instant PNG & PDF download.',
                price_inr = 349,
                max_vehicles = 1,
                max_contacts_per_vehicle = 2,
@@ -60,12 +60,18 @@ export async function ensureSeeded(): Promise<void> {
         );
 
         const settingsUpdates: Array<[string, string]> = [
-          ["site_name", "MYSOS"],
+          ["site_name", "AlertRide"],
+          [
+            "hero_subheadline",
+            "Give first responders, passersby, and traffic authorities instant access to your family emergency contacts with one privacy-first AlertRide vehicle QR card.",
+          ],
           ["upi_id", "kktanna2510@okhdfcbank"],
           ["upi_payee_name", "Khushi Tanna"],
           ["support_phone", "9408924916"],
+          ["support_email", "support@alertride.in"],
           ["office_city", "Dwarka"],
           ["seed_mysos_v3", "1"],
+          ["seed_alertride_v4", "1"],
         ];
 
         for (const [k, v] of settingsUpdates) {

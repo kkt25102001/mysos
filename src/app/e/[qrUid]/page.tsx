@@ -92,7 +92,7 @@ export default async function PublicEmergencyProfilePage({
               href="/"
               className="mt-6 inline-block rounded-xl bg-[#0B1F3A] px-5 py-2.5 text-xs font-semibold text-white"
             >
-              Visit Smart Emergency QR
+              Visit AlertRide Home
             </Link>
           </div>
         </div>

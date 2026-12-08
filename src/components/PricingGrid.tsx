@@ -23,7 +23,7 @@ export default function PricingGrid({ plans }: { plans: PlanRecord[] }) {
             key={plan.id}
             className={`relative flex flex-col rounded-3xl border p-8 transition ${
               popular
-                ? "border-emerald-500 bg-[#0B1F3A] text-white shadow-2xl ring-2 ring-emerald-500/20"
+                ? "border-red-600 bg-[#0B1F3A] text-white shadow-2xl ring-2 ring-red-500/20"
                 : "border-slate-200 bg-white text-slate-900 shadow-sm hover:shadow-md"
             }`}
           >
@@ -31,7 +31,7 @@ export default function PricingGrid({ plans }: { plans: PlanRecord[] }) {
               <span
                 className={`mb-4 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
                   popular
-                    ? "bg-emerald-500 text-white"
+                    ? "bg-red-600 text-white"
                     : "bg-slate-100 text-[#0B1F3A]"
                 }`}
               >
@@ -61,7 +61,7 @@ export default function PricingGrid({ plans }: { plans: PlanRecord[] }) {
                 <li key={idx} className="flex items-start gap-2.5 text-sm">
                   <CheckCircle2
                     className={`mt-0.5 h-4 w-4 shrink-0 ${
-                      popular ? "text-emerald-400" : "text-emerald-600"
+                      popular ? "text-red-400" : "text-red-600"
                     }`}
                   />
                   <span className={popular ? "text-slate-100" : "text-slate-700"}>{feat}</span>
@@ -73,7 +73,7 @@ export default function PricingGrid({ plans }: { plans: PlanRecord[] }) {
               href={`/register?plan=${plan.slug}`}
               className={`mt-8 block rounded-xl px-5 py-3.5 text-center text-sm font-semibold transition ${
                 popular
-                  ? "bg-emerald-500 text-white hover:bg-emerald-600"
+                  ? "bg-red-600 text-white hover:bg-red-700"
                   : "bg-[#0B1F3A] text-white hover:bg-[#132d52]"
               }`}
             >

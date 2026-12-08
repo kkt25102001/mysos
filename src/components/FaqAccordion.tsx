@@ -24,7 +24,7 @@ export default function FaqAccordion({ faqs }: { faqs: FaqRecord[] }) {
               <span className="text-base font-semibold text-[#0B1F3A]">{faq.question}</span>
               <ChevronDown
                 className={`h-5 w-5 shrink-0 text-slate-500 transition-transform ${
-                  isOpen ? "rotate-180 text-emerald-600" : ""
+                  isOpen ? "rotate-180 text-red-600" : ""
                 }`}
               />
             </button>

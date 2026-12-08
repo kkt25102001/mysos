@@ -37,9 +37,9 @@ export default async function HomePage() {
         <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50/80 via-white to-white py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                Dynamic Emergency QR System for Car Owners
+              <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3.5 py-1.5 text-xs font-semibold text-red-700">
+                <ShieldCheck className="h-4 w-4 text-red-600" />
+                AlertRide • Scan • Connect • Get Help
               </div>
 
               <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:text-6xl">
@@ -53,7 +53,7 @@ export default async function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700"
+                  className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700"
                 >
                   Get Your Emergency QR
                   <ArrowRight className="h-4 w-4" />
@@ -72,7 +72,7 @@ export default async function HomePage() {
                   <p className="text-[11px] text-slate-500 sm:text-xs">Works in any camera</p>
                 </div>
                 <div>
-                  <p className="text-xl font-extrabold text-emerald-600 sm:text-2xl">2 Contacts</p>
+                  <p className="text-xl font-extrabold text-red-600 sm:text-2xl">2 Contacts</p>
                   <p className="text-[11px] text-slate-500 sm:text-xs">Priority family calling</p>
                 </div>
                 <div>
@@ -92,11 +92,11 @@ export default async function HomePage() {
         <section className="py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+              <p className="text-xs font-bold uppercase tracking-widest text-red-600">
                 Simple 3-Step Setup
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
-                How Smart Emergency QR Works
+                How AlertRide Emergency QR Works
               </h2>
               <p className="mt-3 text-slate-600">
                 Register once, place your unique sticker on your windshield, and keep emergency
@@ -116,7 +116,7 @@ export default async function HomePage() {
                   step: "02",
                   icon: QrCode,
                   title: "Download PNG / PDF & Print",
-                  desc: "Once your manual UPI or cash order is verified, download your permanent MYSOS QR card as PNG or PDF from your dashboard and print it yourself.",
+                  desc: "Once your manual UPI or cash order is verified, download your permanent AlertRide QR card as PNG or PDF from your dashboard and print it yourself.",
                 },
                 {
                   step: "03",
@@ -127,12 +127,12 @@ export default async function HomePage() {
               ].map((item) => (
                 <div
                   key={item.step}
-                  className="relative rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
+                  className="relative rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-red-300 hover:shadow-md"
                 >
-                  <span className="text-xs font-bold tracking-widest text-emerald-600">
+                  <span className="text-xs font-bold tracking-widest text-red-600">
                     STEP {item.step}
                   </span>
-                  <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0B1F3A] text-emerald-400">
+                  <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0B1F3A] text-red-400">
                     <item.icon className="h-6 w-6" />
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-[#0B1F3A]">{item.title}</h3>
@@ -147,7 +147,7 @@ export default async function HomePage() {
         <section className="border-y border-slate-100 bg-slate-50/70 py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+              <p className="text-xs font-bold uppercase tracking-widest text-red-600">
                 Engineered For Safety & Privacy
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
@@ -192,7 +192,7 @@ export default async function HomePage() {
                   key={feat.title}
                   className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
                     <feat.icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-4 text-base font-bold text-[#0B1F3A]">{feat.title}</h3>
@@ -207,7 +207,7 @@ export default async function HomePage() {
         <section id="pricing" className="py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+              <p className="text-xs font-bold uppercase tracking-widest text-red-600">
                 Transparent Plans
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
@@ -228,7 +228,7 @@ export default async function HomePage() {
         <section id="faq" className="border-t border-slate-100 bg-slate-50/70 py-16 sm:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+              <p className="text-xs font-bold uppercase tracking-widest text-red-600">
                 Got Questions?
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-4xl">
@@ -256,7 +256,7 @@ export default async function HomePage() {
               <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-600"
+                  className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-red-700"
                 >
                   Get Your Emergency QR
                   <ArrowRight className="h-4 w-4" />

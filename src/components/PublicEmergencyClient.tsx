@@ -11,7 +11,7 @@ import {
   MapPin,
   MessageCircle,
   PhoneCall,
-  ShieldAlert,
+  ShieldCheck,
   User,
 } from "lucide-react";
 
@@ -90,13 +90,17 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg">
           <div className="bg-[#0B1F3A] px-4 py-4 text-white sm:px-5 sm:py-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
-                  <ShieldAlert className="h-5 w-5" />
+              <div className="flex items-center gap-3">
+                <div className="overflow-hidden rounded-xl bg-white px-2 py-1 shadow-sm">
+                  <img
+                    src="/images/alert-ride-logo.jpg"
+                    alt="AlertRide"
+                    className="h-9 w-auto object-contain"
+                  />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">
-                    MYSOS • Vehicle Emergency Profile
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-red-400">
+                    AlertRide • Vehicle Emergency Profile
                   </p>
                   <h1 className="text-base font-extrabold leading-tight sm:text-lg">
                     In Case Of Emergency
@@ -138,7 +142,7 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
 
               {(props.city || props.state) && (
                 <div className="flex items-center gap-2.5 rounded-2xl border border-slate-200 p-3">
-                  <MapPin className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <MapPin className="h-4 w-4 shrink-0 text-red-600" />
                   <div>
                     <p className="text-[10px] font-bold uppercase text-slate-400">Location</p>
                     <p className="text-sm font-semibold text-slate-800">
@@ -209,7 +213,7 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
               >
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <span className="inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-800">
+                    <span className="inline-block rounded-md bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase text-red-800">
                       Priority {c.priority}
                     </span>
                     <h3 className="mt-1 text-base font-bold text-[#0B1F3A]">{c.name}</h3>
@@ -228,7 +232,7 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
                   <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <a
                       href={`tel:${c.call_number}`}
-                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-3 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 ${
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-600 px-4 py-3 text-xs font-bold text-white shadow-sm hover:bg-red-700 ${
                         c.whatsapp_enabled ? "" : "sm:col-span-2"
                       }`}
                     >
@@ -244,7 +248,7 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B1F3A] px-4 py-3 text-xs font-bold text-white hover:bg-[#132d52]"
                       >
-                        <MessageCircle className="h-4 w-4 text-emerald-400" /> WhatsApp
+                        <MessageCircle className="h-4 w-4 text-red-400" /> WhatsApp
                       </a>
                     )}
                   </div>
@@ -351,6 +355,13 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
             </div>
           </form>
         )}
+
+        <div className="pt-2 text-center">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-[#0B1F3A] shadow-sm">
+            <ShieldCheck className="h-3.5 w-3.5 text-red-600" />
+            Powered by AlertRide - 9408924916
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -399,7 +399,7 @@ export default function CustomerDashboardClient() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-600">
-        Loading your Smart Emergency QR dashboard...
+        Loading your AlertRide dashboard...
       </div>
     );
   }
@@ -416,11 +416,12 @@ export default function CustomerDashboardClient() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F3A] text-emerald-400"
-            >
-              <QrCode className="h-5 w-5" />
+            <Link href="/" className="shrink-0">
+              <img
+                src="/images/alert-ride-logo.jpg"
+                alt="AlertRide"
+                className="h-11 w-auto rounded-lg object-contain"
+              />
             </Link>
             <div>
               <h1 className="text-base font-bold text-[#0B1F3A]">
@@ -428,8 +429,8 @@ export default function CustomerDashboardClient() {
               </h1>
               <p className="text-xs text-slate-500">
                 {data.user.city}, {data.user.state} • Plan:{" "}
-                <span className="font-semibold text-emerald-700">
-                  {data.entitlement?.plan.name || "BASIC"}
+                <span className="font-semibold text-red-600">
+                  {data.entitlement?.plan.name || "AlertRide SMART QR"}
                 </span>
               </p>
             </div>
@@ -596,7 +597,7 @@ export default function CustomerDashboardClient() {
                       </div>
                       <div className="flex-1 text-center sm:text-left">
                         <p className="text-sm font-bold text-[#0B1F3A]">
-                          Active MYSOS Emergency Card
+                          Active AlertRide Emergency Card
                         </p>
                         <p className="mt-1 break-all text-xs text-slate-500">{v.qr.qr_url}</p>
 
@@ -611,7 +612,7 @@ export default function CustomerDashboardClient() {
                           <Link
                             href={`/e/${v.qr.qr_uid}`}
                             target="_blank"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:underline"
                           >
                             Preview Public Emergency Page <ExternalLink className="h-3 w-3" />
                           </Link>
@@ -637,8 +638,8 @@ export default function CustomerDashboardClient() {
                       </p>
                       <p className="mt-1 text-xs text-amber-800">
                         {v.qr?.status === "inactive"
-                          ? "Please contact MYSOS support at 9408924916 for reactivation."
-                          : "Once Admin verifies your UPI payment, your MYSOS QR code will appear here and download buttons will be enabled."}
+                          ? "Please contact AlertRide support at 9408924916 for reactivation."
+                          : "Once Admin verifies your UPI payment, your AlertRide QR code will appear here and download buttons will be enabled."}
                       </p>
 
                       <QrDownloadButtons
@@ -913,7 +914,7 @@ export default function CustomerDashboardClient() {
                       <button
                         type="button"
                         onClick={() => handleSaveVehicle(v.id)}
-                        className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white"
+                        className="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700"
                       >
                         Save Changes
                       </button>
@@ -948,14 +949,14 @@ export default function CustomerDashboardClient() {
                           </p>
                           <p className="text-xs text-slate-600">{c.mobile}</p>
                         </div>
-                        <PhoneCall className="h-4 w-4 text-emerald-600" />
+                        <PhoneCall className="h-4 w-4 text-red-600" />
                       </div>
                     ))}
                   </div>
                 )}
 
                 {editingContactsVehicleId === v.id && (
-                  <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
+                  <div className="mt-4 rounded-2xl border border-red-200 bg-red-50/40 p-4">
                     <div className="flex items-center justify-between">
                       <h4 className="text-sm font-bold text-[#0B1F3A]">
                         Edit Emergency Contacts (Max {maxContacts})
@@ -1072,7 +1073,7 @@ export default function CustomerDashboardClient() {
                       <button
                         type="button"
                         onClick={() => handleSaveContacts(v.id)}
-                        className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white"
+                        className="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700"
                       >
                         Save Contacts
                       </button>
@@ -1113,7 +1114,7 @@ export default function CustomerDashboardClient() {
                   <p className="mt-2 text-xs text-slate-700">
                     Payee: <span className="font-bold">{data.paymentConfig.upi_payee_name}</span>{" "}
                     • UPI ID:{" "}
-                    <span className="font-mono font-bold text-emerald-700">
+                    <span className="font-mono font-bold text-red-600">
                       {data.paymentConfig.upi_id}
                     </span>
                   </p>
@@ -1198,14 +1199,14 @@ export default function CustomerDashboardClient() {
                         <p className="text-xs text-slate-500">
                           {p.max_vehicles} vehicles • {p.max_contacts_per_vehicle} contacts
                         </p>
-                        <p className="mt-1 text-sm font-extrabold text-emerald-700">
+                        <p className="mt-1 text-sm font-extrabold text-red-600">
                           {formatCurrencyINR(p.price_inr)}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleUpgradePlan(p.slug)}
-                        className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                        className="rounded-xl bg-red-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-red-700"
                       >
                         Order
                       </button>
@@ -1340,7 +1341,7 @@ export default function CustomerDashboardClient() {
 
               <button
                 type="submit"
-                className="mt-6 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                className="mt-6 inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-red-700"
               >
                 <CheckCircle2 className="h-4 w-4" /> Save Profile &amp; Privacy
               </button>
@@ -1401,6 +1402,10 @@ export default function CustomerDashboardClient() {
           </div>
         )}
       </main>
+      <footer className="mt-8 border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-600">
+        <span className="font-semibold text-[#0B1F3A]">Powered by AlertRide - 9408924916</span> •
+        Scan • Connect • Get Help
+      </footer>
     </div>
   );
 }

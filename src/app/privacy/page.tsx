@@ -13,7 +13,7 @@ export default function PrivacyPage() {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-[#0B1F3A]">1. Data We Collect</h2>
             <p className="text-sm leading-relaxed">
-              Smart Emergency QR collects only the information required to operate your vehicle
+              AlertRide collects only the information required to operate your vehicle
               emergency profile and sticker orders: your name, mobile number, optional email,
               city/state, vehicle details, and prioritized emergency contacts.
             </p>

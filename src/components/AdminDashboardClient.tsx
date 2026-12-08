@@ -466,11 +466,15 @@ export default function AdminDashboardClient() {
       <header className="border-b border-slate-200 bg-[#0B1F3A] text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-white">
-              <QrCode className="h-5 w-5" />
+            <div className="overflow-hidden rounded-xl bg-white px-2 py-1 shadow-sm">
+              <img
+                src="/images/alert-ride-logo.jpg"
+                alt="AlertRide"
+                className="h-9 w-auto object-contain"
+              />
             </div>
             <div>
-              <h1 className="text-base font-bold">Smart Emergency QR • Admin Console</h1>
+              <h1 className="text-base font-bold">AlertRide • Admin Console</h1>
               <p className="text-xs text-slate-300">
                 Signed in as {overview.admin.full_name} ({overview.admin.username})
               </p>
@@ -510,7 +514,7 @@ export default function AdminDashboardClient() {
               onClick={() => setTab(t.id)}
               className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                 tab === t.id
-                  ? "bg-emerald-500 text-white"
+                  ? "bg-red-600 text-white"
                   : "bg-white/10 text-slate-200 hover:bg-white/20"
               }`}
             >
@@ -613,7 +617,7 @@ export default function AdminDashboardClient() {
             {/* Recent Scan Logs */}
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="flex items-center gap-2">
-                <Activity className="h-4 w-4 text-emerald-600" />
+                <Activity className="h-4 w-4 text-red-600" />
                 <h2 className="text-base font-bold text-[#0B1F3A]">Recent Global Scan History</h2>
               </div>
               <div className="mt-4 overflow-x-auto">
@@ -926,7 +930,7 @@ export default function AdminDashboardClient() {
                 <div className="mt-3 flex gap-2">
                   <button
                     type="submit"
-                    className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white"
+                    className="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700"
                   >
                     Save
                   </button>
@@ -1098,7 +1102,7 @@ export default function AdminDashboardClient() {
               </div>
               <button
                 type="submit"
-                className="mt-5 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white"
+                className="mt-5 rounded-xl bg-red-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-red-700"
               >
                 Save Website Settings
               </button>
@@ -1200,7 +1204,7 @@ export default function AdminDashboardClient() {
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white"
+                  className="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700"
                 >
                   Create Coupon
                 </button>

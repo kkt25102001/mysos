@@ -43,8 +43,15 @@ export default function CustomerLoginPage() {
       <Navbar />
       <main className="flex flex-1 items-center justify-center px-4 py-14">
         <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
-            <ShieldCheck className="h-4 w-4" /> Customer Portal
+          <div className="mb-4 flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-600">
+              <ShieldCheck className="h-4 w-4" /> Customer Portal
+            </div>
+            <img
+              src="/images/alert-ride-logo.jpg"
+              alt="AlertRide"
+              className="h-10 w-auto object-contain"
+            />
           </div>
           <h1 className="mt-2 text-2xl font-extrabold text-[#0B1F3A]">Welcome Back</h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -68,7 +75,7 @@ export default function CustomerLoginPage() {
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="9876543210 or you@example.com"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20"
               />
             </div>
 
@@ -79,7 +86,7 @@ export default function CustomerLoginPage() {
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-semibold text-emerald-600 hover:underline"
+                  className="text-xs font-semibold text-red-600 hover:underline"
                 >
                   Forgot Password?
                 </Link>
@@ -90,7 +97,7 @@ export default function CustomerLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20"
               />
             </div>
 
@@ -99,14 +106,14 @@ export default function CustomerLoginPage() {
               disabled={loading}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1F3A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#132d52] disabled:opacity-60"
             >
-              <LogIn className="h-4 w-4 text-emerald-400" />
+              <LogIn className="h-4 w-4 text-red-400" />
               {loading ? "Signing in..." : "Login to Dashboard"}
             </button>
           </form>
 
           <p className="mt-6 text-center text-sm text-slate-600">
             New vehicle owner?{" "}
-            <Link href="/register" className="font-semibold text-emerald-600 hover:underline">
+            <Link href="/register" className="font-semibold text-red-600 hover:underline">
               Register &amp; Get Your QR
             </Link>
           </p>

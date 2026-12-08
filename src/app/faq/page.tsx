@@ -15,12 +15,12 @@ export default async function FaqPage() {
       <main className="flex-1 bg-slate-50/50 py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">FAQ</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-red-600">FAQ</p>
             <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-[#0B1F3A]">
               Frequently Asked Questions
             </h1>
             <p className="mt-3 text-slate-600">
-              Everything you need to know about Smart Emergency QR stickers, privacy controls, and
+              Everything you need to know about AlertRide QR stickers, privacy controls, and
               activation.
             </p>
           </div>

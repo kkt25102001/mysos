@@ -211,10 +211,10 @@ export default function AdminInventoryTab({
         doc.roundedRect(x, y, cardW, 13, 3, 3, "F");
         doc.rect(x, y + 8, cardW, 5, "F");
 
-        doc.setTextColor(16, 185, 129);
+        doc.setTextColor(239, 68, 68);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(7);
-        doc.text("SMART EMERGENCY QR", x + cardW / 2, y + 5, { align: "center" });
+        doc.text("AlertRide • EMERGENCY QR", x + cardW / 2, y + 5, { align: "center" });
 
         doc.setTextColor(255, 255, 255);
         doc.setFontSize(8.5);
@@ -336,7 +336,7 @@ export default function AdminInventoryTab({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="flex items-center gap-2 text-lg font-bold text-[#0B1F3A]">
-              <Layers className="h-5 w-5 text-emerald-600" />
+              <Layers className="h-5 w-5 text-red-600" />
               Bulk Pre-Printed QR Sticker Generator
             </h2>
             <p className="mt-1 text-xs text-slate-600">
@@ -351,13 +351,13 @@ export default function AdminInventoryTab({
               )}&batch=${encodeURIComponent(batchFilter)}`}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0B1F3A] hover:bg-slate-50"
             >
-              <Download className="h-4 w-4 text-emerald-600" /> Export Inventory CSV
+              <Download className="h-4 w-4 text-red-600" /> Export Inventory CSV
             </a>
             <Link
               href="/admin/inventory/report"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#132d52]"
             >
-              <Printer className="h-4 w-4 text-emerald-400" /> Printable Inventory Report
+              <Printer className="h-4 w-4 text-red-400" /> Printable Inventory Report
             </Link>
           </div>
         </div>
@@ -377,7 +377,7 @@ export default function AdminInventoryTab({
                     setQuantity(preset);
                     handleBulkGenerate(preset);
                   }}
-                  className="rounded-xl border border-emerald-600 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 disabled:opacity-50"
+                  className="rounded-xl border border-red-600 bg-red-50 px-3.5 py-2 text-xs font-bold text-red-700 hover:bg-red-100 disabled:opacity-50"
                 >
                   Generate {preset}
                 </button>
@@ -416,7 +416,7 @@ export default function AdminInventoryTab({
             type="button"
             disabled={generating}
             onClick={() => handleBulkGenerate(quantity)}
-            className="rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+            className="rounded-xl bg-red-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
           >
             {generating ? "Generating..." : `Generate ${quantity} Stickers`}
           </button>
@@ -446,7 +446,7 @@ export default function AdminInventoryTab({
                   onClick={() => handleDownloadPrintPdf(recentBatch)}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#132d52]"
                 >
-                  <FileText className="h-4 w-4 text-emerald-400" />
+                  <FileText className="h-4 w-4 text-red-400" />
                   {pdfGenerating ? "Building PDF..." : "Download Print-Ready PDF Sheet"}
                 </button>
                 <button

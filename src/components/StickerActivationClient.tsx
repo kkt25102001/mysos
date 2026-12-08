@@ -142,19 +142,23 @@ export default function StickerActivationClient({
           <div className="bg-[#0B1F3A] px-6 py-6 text-white">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500 text-white">
-                  <QrCode className="h-6 w-6" />
+                <div className="overflow-hidden rounded-xl bg-white px-2 py-1 shadow-sm">
+                  <img
+                    src="/images/alert-ride-logo.jpg"
+                    alt="AlertRide"
+                    className="h-9 w-auto object-contain"
+                  />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-emerald-400">
-                    Smart Emergency QR Activation
+                  <p className="text-xs font-bold uppercase tracking-widest text-red-400">
+                    AlertRide Sticker Activation
                   </p>
                   <h1 className="text-xl font-extrabold">Activate Your Vehicle Sticker</h1>
                 </div>
               </div>
               <div className="text-right font-mono text-xs text-slate-300">
                 <p>ID: {qrUid}</p>
-                <p className="text-emerald-300">{serialNumber}</p>
+                <p className="text-red-300">{serialNumber}</p>
               </div>
             </div>
           </div>
@@ -169,9 +173,9 @@ export default function StickerActivationClient({
             {/* STEP 1: SCRATCH-OFF PIN VERIFICATION */}
             {step === "pin" && (
               <form onSubmit={handleVerifyPin} className="space-y-5">
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-emerald-950">
+                <div className="rounded-2xl border border-red-200 bg-red-50/70 p-4 text-sm text-[#0B1F3A]">
                   <p className="font-bold">Scratch off the security label on your physical sticker</p>
-                  <p className="mt-1 text-xs text-emerald-800">
+                  <p className="mt-1 text-xs text-slate-700">
                     Enter the unique 8-character Activation PIN revealed under the scratch-off box to
                     connect this permanent QR sticker to your car.
                   </p>
@@ -189,7 +193,7 @@ export default function StickerActivationClient({
                       value={pin}
                       onChange={(e) => setPin(e.target.value.toUpperCase())}
                       placeholder="Enter 8-character PIN"
-                      className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-4 font-mono text-base font-bold uppercase tracking-widest outline-none focus:border-emerald-500"
+                      className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-4 font-mono text-base font-bold uppercase tracking-widest outline-none focus:border-red-600"
                     />
                   </div>
                 </div>
@@ -197,7 +201,7 @@ export default function StickerActivationClient({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   {loading ? "Verifying PIN..." : "Verify PIN & Continue"}
@@ -222,7 +226,7 @@ export default function StickerActivationClient({
                     onClick={() => setMode("new")}
                     className={`rounded-xl border p-3 text-left text-xs font-semibold ${
                       mode === "new"
-                        ? "border-emerald-600 bg-emerald-50 text-[#0B1F3A]"
+                        ? "border-red-600 bg-red-50 text-[#0B1F3A]"
                         : "border-slate-200 text-slate-600"
                     }`}
                   >
@@ -233,7 +237,7 @@ export default function StickerActivationClient({
                     onClick={() => setMode("existing")}
                     className={`rounded-xl border p-3 text-left text-xs font-semibold ${
                       mode === "existing"
-                        ? "border-emerald-600 bg-emerald-50 text-[#0B1F3A]"
+                        ? "border-red-600 bg-red-50 text-[#0B1F3A]"
                         : "border-slate-200 text-slate-600"
                     }`}
                   >
@@ -495,7 +499,7 @@ export default function StickerActivationClient({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
                 >
                   <CheckCircle2 className="h-4 w-4" />
                   {loading ? "Activating Sticker..." : "Activate QR Sticker Now"}
@@ -518,7 +522,7 @@ export default function StickerActivationClient({
                   <button
                     type="button"
                     onClick={() => window.location.reload()}
-                    className="rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                    className="rounded-xl bg-red-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-red-700"
                   >
                     Open Live Emergency Profile
                   </button>

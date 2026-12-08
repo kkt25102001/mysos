@@ -71,7 +71,7 @@ export default async function AdminInventoryReportPage() {
         <div className="flex flex-wrap items-start justify-between border-b border-slate-200 pb-4">
           <div>
             <h1 className="text-2xl font-extrabold text-[#0B1F3A]">
-              Smart Emergency QR — Sticker Inventory Report
+              AlertRide — Sticker Inventory Report
             </h1>
             <p className="mt-1 text-xs text-slate-500">
               Generated on {new Date().toISOString().slice(0, 19).replace("T", " ")} UTC • By{" "}
@@ -80,7 +80,7 @@ export default async function AdminInventoryReportPage() {
           </div>
           <div className="text-right">
             <p className="text-xs font-bold uppercase text-slate-500">Total Stickers</p>
-            <p className="text-3xl font-extrabold text-emerald-700">{totalStickers}</p>
+            <p className="text-3xl font-extrabold text-red-600">{totalStickers}</p>
           </div>
         </div>
 

@@ -22,7 +22,7 @@ function cookieHeader(jar) {
 }
 
 async function run() {
-  console.log(`Running MYSOS Smart Emergency QR E2E Smoke Tests against ${BASE_URL}...`);
+  console.log(`Running AlertRide Smart Emergency QR E2E Smoke Tests against ${BASE_URL}...`);
 
   // 1. Health & Single ₹349 Plan Check
   const healthRes = await fetch(`${BASE_URL}/api/health`);
@@ -172,7 +172,7 @@ async function run() {
   assert.equal(delRes.status, 200);
   assert.ok(customerCsrf1);
 
-  console.log("ALL MYSOS SMOKE TESTS PASSED SUCCESSFULLY!");
+  console.log("ALL ALERTRIDE SMOKE TESTS PASSED SUCCESSFULLY!");
 }
 
 run().catch((err) => {

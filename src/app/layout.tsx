@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MYSOS | Smart Emergency QR — Your Car. Your Safety. One Smart QR.",
+  title: "AlertRide | Scan • Connect • Get Help — Smart Vehicle Emergency QR",
   description:
-    "MYSOS privacy-first emergency QR card platform for vehicle owners. Download PNG/PDF, print yourself, and connect emergency responders with family in seconds.",
+    "AlertRide privacy-first emergency QR card platform for vehicle owners. Download PNG/PDF, print yourself, and connect emergency responders with family in seconds.",
+  icons: {
+    icon: "/images/alert-ride-logo.jpg",
+  },
 };
 
 export default function RootLayout({

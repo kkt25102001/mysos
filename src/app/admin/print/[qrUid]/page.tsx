@@ -64,7 +64,14 @@ export default async function AdminPrintStickerPage({
 
       <div className="mx-auto max-w-md overflow-hidden rounded-3xl border-4 border-[#0B1F3A] bg-white text-center shadow-xl print:shadow-none">
         <div className="bg-[#0B1F3A] px-6 py-5 text-white">
-          <p className="text-sm font-extrabold tracking-widest text-emerald-400">MYSOS</p>
+          <div className="mx-auto mb-2 inline-block overflow-hidden rounded-xl bg-white px-2.5 py-1">
+            <img
+              src="/images/alert-ride-logo.jpg"
+              alt="AlertRide"
+              className="h-10 w-auto object-contain"
+            />
+          </div>
+          <p className="text-sm font-extrabold tracking-widest text-red-400">AlertRide</p>
           <p className="mt-0.5 text-xs font-bold uppercase tracking-widest text-slate-200">
             IN CASE OF EMERGENCY
           </p>
@@ -76,8 +83,8 @@ export default async function AdminPrintStickerPage({
           <p className="mt-4 text-sm font-bold text-slate-700">
             {row.model} • {row.registration_number}
           </p>
-          <div className="mt-5 rounded-xl bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-800">
-            Powered by MYSOS - 9408924916
+          <div className="mt-5 rounded-xl bg-red-50 px-4 py-2 text-xs font-semibold text-red-800">
+            Powered by AlertRide - 9408924916
           </div>
         </div>
       </div>

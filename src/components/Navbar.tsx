@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, QrCode, ShieldCheck, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -20,19 +21,9 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1F3A] text-white shadow-sm">
-            <QrCode className="h-5 w-5 text-emerald-400" />
-          </div>
-          <div>
-            <span className="block text-base font-extrabold tracking-tight text-[#0B1F3A]">
-              MYSOS
-            </span>
-            <span className="flex items-center gap-1 text-[11px] font-medium text-emerald-700">
-              <ShieldCheck className="h-3 w-3" /> Smart Emergency QR
-            </span>
-          </div>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center">
+          <BrandLogo variant="light" size="sm" />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -43,7 +34,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
-                  active ? "text-emerald-600" : "text-slate-600 hover:text-[#0B1F3A]"
+                  active ? "font-semibold text-red-600" : "text-slate-600 hover:text-[#0B1F3A]"
                 }`}
               >
                 {link.label}
@@ -61,7 +52,7 @@ export default function Navbar() {
           </Link>
           <Link
             href="/register"
-            className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+            className="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700"
           >
             Get Your Emergency QR
           </Link>
@@ -87,7 +78,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={`rounded-lg px-3 py-2 text-sm font-medium ${
                   pathname === link.href
-                    ? "bg-emerald-50 text-emerald-700"
+                    ? "bg-red-50 text-red-700"
                     : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
@@ -105,7 +96,7 @@ export default function Navbar() {
               <Link
                 href="/register"
                 onClick={() => setOpen(false)}
-                className="rounded-xl bg-emerald-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
+                className="rounded-xl bg-red-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
               >
                 Get Your Emergency QR
               </Link>

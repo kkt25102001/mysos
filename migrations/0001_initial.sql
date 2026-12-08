@@ -255,8 +255,8 @@ INSERT OR IGNORE INTO plans (slug, name, description, price_inr, max_vehicles, m
 VALUES
   (
     'basic',
-    'MYSOS SMART QR',
-    'Complete MYSOS emergency QR protection for your vehicle with instant PNG & PDF download.',
+    'AlertRide SMART QR',
+    'Complete AlertRide emergency QR protection for your vehicle with instant PNG & PDF download.',
     349,
     1,
     2,
@@ -296,13 +296,13 @@ VALUES
 -- Initial Website Settings Seed (Idempotent)
 INSERT OR IGNORE INTO website_settings (setting_key, setting_value)
 VALUES
-  ('site_name', 'MYSOS'),
+  ('site_name', 'AlertRide'),
   ('hero_headline', 'Your Car. Your Safety. One Smart QR.'),
-  ('hero_subheadline', 'Give first responders, passersby, and traffic authorities instant access to your family emergency contacts with one privacy-first MYSOS vehicle QR card.'),
+  ('hero_subheadline', 'Give first responders, passersby, and traffic authorities instant access to your family emergency contacts with one privacy-first AlertRide vehicle QR card.'),
   ('upi_id', 'kktanna2510@okhdfcbank'),
   ('upi_payee_name', 'Khushi Tanna'),
   ('support_phone', '9408924916'),
-  ('support_email', 'support@mysos.in'),
+  ('support_email', 'support@alertride.in'),
   ('office_city', 'Dwarka'),
   ('emergency_disclaimer', 'EMERGENCY DISCLAIMER: This profile is provided voluntarily by the vehicle owner for emergency contact assistance only. In case of an accident, fire, or medical emergency, always dial 112 (National Emergency), 100 (Police), or 108 (Ambulance) first.');
 
