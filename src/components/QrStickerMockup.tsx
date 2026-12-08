@@ -36,7 +36,7 @@ export default function QrStickerMockup() {
               </span>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                  In Case Of Emergency
+                  MYSOS • In Case Of Emergency
                 </p>
                 <p className="text-sm font-semibold">Scan For Family Contacts</p>
               </div>
@@ -65,10 +65,10 @@ export default function QrStickerMockup() {
 
           <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-700">
             <CarFront className="h-4 w-4 text-[#0B1F3A]" />
-            <span>Weatherproof Windshield Sticker</span>
+            <span>Download PNG/PDF &amp; Print Yourself</span>
           </div>
           <p className="mt-1 text-xs text-slate-500">
-            No app required • Opens directly in mobile browser
+            MYSOS • Contact: 9408924916 • Dwarka
           </p>
 
           <div className="mt-5 grid w-full grid-cols-2 gap-2.5 text-left">

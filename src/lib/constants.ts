@@ -37,9 +37,9 @@ export const ORDER_STATUS_LABELS: Record<string, string> = {
   new: "New Order",
   pending_payment: "Pending Payment",
   payment_verified: "Payment Verified",
-  processing: "Processing Sticker",
-  dispatched: "Dispatched",
-  delivered: "Delivered",
+  processing: "Ready for Download",
+  dispatched: "Card Issued",
+  delivered: "Completed / Active",
   cancelled: "Cancelled",
 };
 

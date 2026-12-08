@@ -11,14 +11,14 @@ export default function Footer() {
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
                 <QrCode className="h-5 w-5" />
               </div>
-              <span className="text-lg font-bold tracking-tight">Smart Emergency QR</span>
+              <span className="text-lg font-bold tracking-tight">MYSOS • Smart Emergency QR</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
-              Your Car. Your Safety. One Smart QR. Built for Indian roads to connect emergency
-              responders with family members in seconds—without sacrificing privacy.
+              Your Car. Your Safety. One Smart QR. Download your personalized QR card as PNG or PDF
+              and print it anytime—connecting emergency responders with family members in seconds.
             </p>
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" /> Zero Paid APIs • Privacy-First
+              <ShieldCheck className="h-3.5 w-3.5" /> 9408924916 • Dwarka
             </div>
           </div>
 

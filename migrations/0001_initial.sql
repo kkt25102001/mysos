@@ -296,14 +296,14 @@ VALUES
 -- Initial Website Settings Seed (Idempotent)
 INSERT OR IGNORE INTO website_settings (setting_key, setting_value)
 VALUES
-  ('site_name', 'Smart Emergency QR'),
+  ('site_name', 'MYSOS'),
   ('hero_headline', 'Your Car. Your Safety. One Smart QR.'),
-  ('hero_subheadline', 'Give first responders, passersby, and traffic authorities instant access to your family emergency contacts with one privacy-first windshield QR sticker.'),
+  ('hero_subheadline', 'Give first responders, passersby, and traffic authorities instant access to your family emergency contacts with one privacy-first MYSOS vehicle QR card.'),
   ('upi_id', 'smartemergencyqr@upi'),
-  ('upi_payee_name', 'Smart Emergency QR'),
-  ('support_phone', '+91 98000 00000'),
-  ('support_email', 'support@smartemergencyqr.in'),
-  ('office_city', 'Bengaluru, Karnataka'),
+  ('upi_payee_name', 'MYSOS'),
+  ('support_phone', '9408924916'),
+  ('support_email', 'support@mysos.in'),
+  ('office_city', 'Dwarka'),
   ('emergency_disclaimer', 'EMERGENCY DISCLAIMER: This profile is provided voluntarily by the vehicle owner for emergency contact assistance only. In case of an accident, fire, or medical emergency, always dial 112 (National Emergency), 100 (Police), or 108 (Ambulance) first.');
 
 -- Initial FAQs Seed (Idempotent)

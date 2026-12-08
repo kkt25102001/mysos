@@ -115,8 +115,8 @@ export default async function HomePage() {
                 {
                   step: "02",
                   icon: QrCode,
-                  title: "Activate & Download Sticker",
-                  desc: "Once your manual UPI or cash order is verified, download your permanent QR as PNG/PDF or receive your printed sticker.",
+                  title: "Download PNG / PDF & Print",
+                  desc: "Once your manual UPI or cash order is verified, download your permanent MYSOS QR card as PNG or PDF from your dashboard and print it yourself.",
                 },
                 {
                   step: "03",

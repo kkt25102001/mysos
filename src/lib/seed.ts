@@ -29,6 +29,20 @@ export async function ensureSeeded(): Promise<void> {
           [adminUsername, adminEmail, "Platform Administrator", passwordHash]
         );
       }
+
+      // Sync MYSOS brand defaults if placeholder defaults are still present
+      await execute(
+        db,
+        "UPDATE website_settings SET setting_value = 'MYSOS' WHERE setting_key IN ('site_name', 'upi_payee_name') AND setting_value = 'Smart Emergency QR'"
+      );
+      await execute(
+        db,
+        "UPDATE website_settings SET setting_value = '9408924916' WHERE setting_key = 'support_phone' AND setting_value = '+91 98000 00000'"
+      );
+      await execute(
+        db,
+        "UPDATE website_settings SET setting_value = 'Dwarka' WHERE setting_key = 'office_city' AND setting_value = 'Bengaluru, Karnataka'"
+      );
     })();
   }
 

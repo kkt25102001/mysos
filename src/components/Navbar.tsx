@@ -26,11 +26,11 @@ export default function Navbar() {
             <QrCode className="h-5 w-5 text-emerald-400" />
           </div>
           <div>
-            <span className="block text-base font-bold tracking-tight text-[#0B1F3A]">
-              Smart Emergency QR
+            <span className="block text-base font-extrabold tracking-tight text-[#0B1F3A]">
+              MYSOS
             </span>
             <span className="flex items-center gap-1 text-[11px] font-medium text-emerald-700">
-              <ShieldCheck className="h-3 w-3" /> Vehicle Safety Network
+              <ShieldCheck className="h-3 w-3" /> Smart Emergency QR
             </span>
           </div>
         </Link>

@@ -87,7 +87,7 @@ export default function RegistrationForm({
 
   const [paymentMethod, setPaymentMethod] = useState<"upi" | "cash">("upi");
   const [transactionRef, setTransactionRef] = useState("");
-  const [shippingAddress, setShippingAddress] = useState("");
+  const shippingAddress = "";
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<{
     code: string;
@@ -632,17 +632,12 @@ export default function RegistrationForm({
               </div>
             )}
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-700">
-                Sticker Delivery Address (Optional)
-              </label>
-              <input
-                type="text"
-                value={shippingAddress}
-                onChange={(e) => setShippingAddress(e.target.value)}
-                placeholder="Flat/House No, Street, Landmark, PIN Code"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500"
-              />
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-900">
+              <p className="font-bold">Digital Self-Print QR Card (No Shipping Needed)</p>
+              <p className="mt-1 text-emerald-800">
+                After payment verification, you can immediately download your MYSOS QR card as a
+                high-resolution PNG or printable PDF from your dashboard and get it printed yourself.
+              </p>
             </div>
           </div>
 

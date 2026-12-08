@@ -22,8 +22,8 @@ export default function HowItWorksPage() {
       title: "Admin Verification & Dynamic QR Generation",
       desc: "Once our admin confirms your payment, your unique non-sequential QR ID (e.g., KT48291) is automatically generated and activated.",
       points: [
-        "Download high-res PNG or A5 printable PDF sticker",
-        "Physical weatherproof sticker dispatched for delivery orders",
+        "Download high-res PNG or printable A5 PDF card from dashboard",
+        "Get it printed locally or at home — zero courier shipping wait",
         "QR URL never changes even if you edit contacts later",
       ],
     },
