@@ -26,11 +26,19 @@ export async function POST(req: NextRequest) {
     const data = parsed.data;
     const db = await getDb();
 
+    // Normalize Indian 10-digit mobile numbers so +91/0/10-digit formats match across browsers
+    const digitsOnly = data.mobile.replace(/\D/g, "");
+    const normalizedMobile = digitsOnly.length >= 10 ? digitsOnly.slice(-10) : data.mobile;
+    const mobileVariants = Array.from(
+      new Set([data.mobile, normalizedMobile, `+91${normalizedMobile}`, `91${normalizedMobile}`, `0${normalizedMobile}`])
+    );
+    const mobilePlaceholders = mobileVariants.map(() => "?").join(", ");
+
     // Check existing mobile or email
     const existingMobile = await queryOne<{ id: number }>(
       db,
-      "SELECT id FROM users WHERE mobile = ? LIMIT 1",
-      [data.mobile]
+      `SELECT id FROM users WHERE mobile IN (${mobilePlaceholders}) LIMIT 1`,
+      mobileVariants
     );
     if (existingMobile) {
       return jsonError("An account with this mobile number already exists. Please login.", 409);
@@ -113,7 +121,7 @@ export async function POST(req: NextRequest) {
       db,
       `INSERT INTO users (full_name, mobile, email, password_hash, city, state)
        VALUES (?, ?, ?, ?, ?, ?)`,
-      [data.full_name, data.mobile, normalizedEmail, passwordHash, data.city, data.state]
+      [data.full_name, normalizedMobile, normalizedEmail, passwordHash, data.city, data.state]
     );
     const userId = userRes.last_row_id;
     if (!userId) {

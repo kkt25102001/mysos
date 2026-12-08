@@ -85,7 +85,7 @@ export default function RegistrationForm({
     show_city_state: true,
   });
 
-  const [paymentMethod, setPaymentMethod] = useState<"upi" | "cash">("upi");
+  const paymentMethod = "upi" as const;
   const [transactionRef, setTransactionRef] = useState("");
   const shippingAddress = "";
   const [couponInput, setCouponInput] = useState("");
@@ -184,7 +184,7 @@ export default function RegistrationForm({
         owner_name: vehicle.owner_name || account.full_name,
         plan_slug: selectedPlanSlug,
         payment_method: paymentMethod,
-        transaction_ref: paymentMethod === "upi" ? transactionRef : "",
+        transaction_ref: transactionRef,
         coupon_code: appliedCoupon?.code || "",
         shipping_address: shippingAddress,
         contacts: nonEmptyContacts,
@@ -225,9 +225,13 @@ export default function RegistrationForm({
       {/* 1. Plan Selection */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
-          <ShieldCheck className="h-4 w-4" /> Step 1 • Choose Safety Plan
+          <ShieldCheck className="h-4 w-4" /> Step 1 • Selected Safety Plan
         </div>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div
+          className={`mt-4 grid gap-4 ${
+            plans.length === 1 ? "max-w-lg" : "md:grid-cols-3"
+          }`}
+        >
           {plans.map((p) => {
             const selected = p.slug === selectedPlanSlug;
             return (
@@ -248,8 +252,8 @@ export default function RegistrationForm({
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-slate-600">
-                  {p.max_vehicles} vehicle(s) • {p.max_contacts_per_vehicle} contacts/vehicle •{" "}
-                  {p.sticker_count} sticker(s)
+                  {p.max_vehicles} vehicle • {p.max_contacts_per_vehicle} emergency contacts •
+                  Instant PNG &amp; PDF Download
                 </p>
               </button>
             );
@@ -575,68 +579,58 @@ export default function RegistrationForm({
         </div>
       </section>
 
-      {/* 6. Manual Payment & Order Summary */}
+      {/* 6. UPI QR Payment & Order Summary */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
-          <Wallet className="h-4 w-4" /> Step 6 • Manual Payment &amp; Order Confirmation
+          <Wallet className="h-4 w-4" /> Step 6 • Scan UPI QR to Pay &amp; Confirm Order
         </div>
 
         <div className="mt-5 grid gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-7">
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setPaymentMethod("upi")}
-                className={`rounded-2xl border p-4 text-left ${
-                  paymentMethod === "upi"
-                    ? "border-emerald-600 bg-emerald-50/70"
-                    : "border-slate-200"
-                }`}
-              >
-                <p className="text-sm font-bold text-[#0B1F3A]">Manual UPI Transfer</p>
-                <p className="mt-0.5 text-xs text-slate-500">Pay via GPay / PhonePe / Paytm</p>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaymentMethod("cash")}
-                className={`rounded-2xl border p-4 text-left ${
-                  paymentMethod === "cash"
-                    ? "border-emerald-600 bg-emerald-50/70"
-                    : "border-slate-200"
-                }`}
-              >
-                <p className="text-sm font-bold text-[#0B1F3A]">Cash / Offline Payment</p>
-                <p className="mt-0.5 text-xs text-slate-500">Pay on collection / dealer cash</p>
-              </button>
-            </div>
-
-            {paymentMethod === "upi" && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Payable To UPI ID
-                </p>
-                <p className="mt-1 font-mono text-base font-bold text-[#0B1F3A]">{upiId}</p>
-                <p className="text-xs text-slate-600">Payee Name: {upiPayeeName}</p>
-                <div className="mt-3">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    UPI Transaction Reference / UTR (Optional now, can add later)
-                  </label>
-                  <input
-                    type="text"
-                    value={transactionRef}
-                    onChange={(e) => setTransactionRef(e.target.value)}
-                    placeholder="e.g., 432198765432"
-                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-emerald-500"
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+              <div className="flex flex-col items-center gap-5 sm:flex-row">
+                <div className="shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+                  <img
+                    src="/images/payment-upi-qr.jpg"
+                    alt="Scan UPI QR to pay Khushi Tanna"
+                    className="h-52 w-44 object-contain"
                   />
                 </div>
+                <div className="flex-1 text-center sm:text-left">
+                  <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold uppercase text-emerald-800">
+                    Scan &amp; Pay Only Via This QR
+                  </span>
+                  <p className="mt-2 text-base font-extrabold text-[#0B1F3A]">
+                    {upiPayeeName}
+                  </p>
+                  <p className="mt-0.5 font-mono text-sm font-bold text-emerald-700">{upiId}</p>
+                  <p className="mt-2 text-xs text-slate-600">
+                    Pay <span className="font-bold text-[#0B1F3A]">{formatCurrencyINR(finalPrice)}</span>{" "}
+                    using GPay, PhonePe, Paytm, or any UPI app and enter your UTR / Transaction
+                    Reference below.
+                  </p>
+                </div>
               </div>
-            )}
+
+              <div className="mt-4">
+                <label className="block text-xs font-semibold text-slate-700">
+                  UPI Transaction Reference / UTR Number (Can also submit after login)
+                </label>
+                <input
+                  type="text"
+                  value={transactionRef}
+                  onChange={(e) => setTransactionRef(e.target.value)}
+                  placeholder="Enter 12-digit UTR / Transaction ID"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500"
+                />
+              </div>
+            </div>
 
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-900">
-              <p className="font-bold">Digital Self-Print QR Card (No Shipping Needed)</p>
+              <p className="font-bold">QR Unlocks Automatically After Payment Verification</p>
               <p className="mt-1 text-emerald-800">
-                After payment verification, you can immediately download your MYSOS QR card as a
-                high-resolution PNG or printable PDF from your dashboard and get it printed yourself.
+                Once our admin verifies your UPI payment, your MYSOS emergency QR code will appear in
+                your dashboard for PNG &amp; PDF download so you can print it yourself.
               </p>
             </div>
           </div>

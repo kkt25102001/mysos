@@ -6,7 +6,15 @@ import type { PlanRecord } from "@/lib/public-data";
 
 export default function PricingGrid({ plans }: { plans: PlanRecord[] }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-3">
+    <div
+      className={
+        plans.length === 1
+          ? "mx-auto max-w-md"
+          : plans.length === 2
+          ? "mx-auto grid max-w-4xl gap-8 md:grid-cols-2"
+          : "grid gap-8 lg:grid-cols-3"
+      }
+    >
       {plans.map((plan) => {
         const features = parseFeaturesJson(plan.features_json);
         const popular = plan.is_popular === 1;

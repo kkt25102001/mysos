@@ -174,6 +174,7 @@ export default function AdminDashboardClient() {
     }>;
   } | null>(null);
   const [editingCustomer, setEditingCustomer] = useState<AdminCustomer | null>(null);
+  const [newCustomerPassword, setNewCustomerPassword] = useState("");
 
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [orderEdits, setOrderEdits] = useState<
@@ -316,8 +317,10 @@ export default function AdminDashboardClient() {
         city: editingCustomer.city,
         state: editingCustomer.state,
         email: editingCustomer.email || "",
+        new_password: newCustomerPassword || "",
       });
       setEditingCustomer(null);
+      setNewCustomerPassword("");
       notify("ok", "Customer updated.");
       await loadAll(customerSearch);
     } catch (err) {
@@ -902,7 +905,7 @@ export default function AdminDashboardClient() {
                 <h3 className="text-sm font-bold text-[#0B1F3A]">
                   Edit Customer: {editingCustomer.full_name}
                 </h3>
-                <div className="mt-3 grid gap-3 sm:grid-cols-4">
+                <div className="mt-3 grid gap-3 sm:grid-cols-5">
                   <input
                     value={editingCustomer.full_name}
                     onChange={(e) =>
@@ -934,6 +937,14 @@ export default function AdminDashboardClient() {
                     }
                     className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
                     placeholder="Email"
+                  />
+                  <input
+                    type="password"
+                    minLength={8}
+                    value={newCustomerPassword}
+                    onChange={(e) => setNewCustomerPassword(e.target.value)}
+                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                    placeholder="New Password (Optional)"
                   />
                 </div>
                 <div className="mt-3 flex gap-2">

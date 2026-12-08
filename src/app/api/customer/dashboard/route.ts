@@ -66,10 +66,11 @@ export async function GET(req: NextRequest) {
     const enrichedVehicles = await Promise.all(
       vehicles.map(async (v) => {
         const qr = qrCodes.find((q) => q.vehicle_id === v.id) || null;
+        const isActiveQr = qr?.status === "active";
         let qrSvg = "";
         let qrDataUrl = "";
         let effectiveUrl = "";
-        if (qr) {
+        if (qr && isActiveQr) {
           effectiveUrl = buildPublicQrUrl(qr.qr_uid, getRequestOrigin(req));
           qrSvg = await generateQrSvg(effectiveUrl);
           qrDataUrl = await generateQrDataUrl(effectiveUrl);
@@ -79,7 +80,11 @@ export async function GET(req: NextRequest) {
           contacts: contacts.filter((c) => c.vehicle_id === v.id),
           qr: qr
             ? {
-                ...qr,
+                id: qr.id,
+                qr_uid: isActiveQr ? qr.qr_uid : null,
+                vehicle_id: qr.vehicle_id,
+                status: qr.status,
+                activated_at: qr.activated_at,
                 qr_url: effectiveUrl,
                 qr_svg: qrSvg,
                 qr_data_url: qrDataUrl,

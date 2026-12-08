@@ -250,20 +250,20 @@ CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(order_status);
 CREATE INDEX IF NOT EXISTS idx_scan_logs_qr ON scan_logs(qr_code_id, scanned_at);
 CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
 
--- Initial Plans Seed (Idempotent)
+-- Initial Plans Seed (Idempotent - Single ₹349 Plan with 2 Emergency Contacts)
 INSERT OR IGNORE INTO plans (slug, name, description, price_inr, max_vehicles, max_contacts_per_vehicle, sticker_count, features_json, badge_text, is_popular, is_active)
 VALUES
   (
     'basic',
-    'BASIC',
-    'Essential emergency QR protection for solo drivers.',
-    299,
+    'MYSOS SMART QR',
+    'Complete MYSOS emergency QR protection for your vehicle with instant PNG & PDF download.',
+    349,
     1,
     2,
     1,
-    '["1 vehicle","1 QR sticker","2 emergency contacts","Name and city","Dynamic emergency profile"]',
-    'Starter',
-    0,
+    '["1 vehicle","Instant PNG & PDF QR card","2 emergency contacts","Name, city & vehicle info","Dynamic emergency profile"]',
+    'All-In-One Plan',
+    1,
     1
   ),
   (
@@ -276,8 +276,8 @@ VALUES
     1,
     '["1 vehicle","1 premium QR sticker","5 emergency contacts","Vehicle information","Scan notifications"]',
     'Most Popular',
-    1,
-    1
+    0,
+    0
   ),
   (
     'family',
@@ -290,7 +290,7 @@ VALUES
     '["3 vehicles","3 unique QR stickers","5 emergency contacts per vehicle","Family dashboard","Scan notifications"]',
     'Best Value',
     0,
-    1
+    0
   );
 
 -- Initial Website Settings Seed (Idempotent)
@@ -299,8 +299,8 @@ VALUES
   ('site_name', 'MYSOS'),
   ('hero_headline', 'Your Car. Your Safety. One Smart QR.'),
   ('hero_subheadline', 'Give first responders, passersby, and traffic authorities instant access to your family emergency contacts with one privacy-first MYSOS vehicle QR card.'),
-  ('upi_id', 'smartemergencyqr@upi'),
-  ('upi_payee_name', 'MYSOS'),
+  ('upi_id', 'kktanna2510@okhdfcbank'),
+  ('upi_payee_name', 'Khushi Tanna'),
   ('support_phone', '9408924916'),
   ('support_email', 'support@mysos.in'),
   ('office_city', 'Dwarka'),

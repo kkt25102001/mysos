@@ -46,7 +46,7 @@ interface VehicleItem {
   contacts: ContactItem[];
   qr: {
     id: number;
-    qr_uid: string;
+    qr_uid: string | null;
     status: string;
     qr_url: string;
     qr_data_url: string;
@@ -539,9 +539,9 @@ export default function CustomerDashboardClient() {
                       QR Activation Pending Payment Verification
                     </p>
                     <p className="mt-0.5 text-xs text-amber-800">
-                      Pay {formatCurrencyINR(data.orders[0]?.total_amount ?? 299)} via UPI to{" "}
+                      Pay {formatCurrencyINR(data.orders[0]?.total_amount ?? 349)} via UPI QR to{" "}
                       <span className="font-mono font-bold">{data.paymentConfig.upi_id}</span> and
-                      submit your UTR reference in the Orders tab so our admin can activate your QR.
+                      submit your UTR reference in the Orders tab so our admin can unlock your QR.
                     </p>
                   </div>
                 </div>
@@ -585,7 +585,7 @@ export default function CustomerDashboardClient() {
                     </span>
                   </div>
 
-                  {v.qr && (
+                  {v.qr && v.qr.status === "active" && v.qr.qr_uid ? (
                     <div className="mt-5 flex flex-col gap-5 border-t border-slate-100 pt-5 sm:flex-row sm:items-center">
                       <div className="shrink-0 rounded-2xl border border-slate-200 bg-white p-2.5">
                         <img
@@ -627,6 +627,28 @@ export default function CustomerDashboardClient() {
                           </button>
                         </div>
                       </div>
+                    </div>
+                  ) : (
+                    <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+                      <p className="text-sm font-bold text-amber-950">
+                        {v.qr?.status === "inactive"
+                          ? "QR Code Temporarily Deactivated"
+                          : "QR Code Locked — Waiting for Payment Verification"}
+                      </p>
+                      <p className="mt-1 text-xs text-amber-800">
+                        {v.qr?.status === "inactive"
+                          ? "Please contact MYSOS support at 9408924916 for reactivation."
+                          : "Your emergency QR card (PNG & PDF download) will unlock here automatically as soon as Admin verifies your UPI payment."}
+                      </p>
+                      {v.qr?.status !== "inactive" && (
+                        <button
+                          type="button"
+                          onClick={() => setTab("orders")}
+                          className="mt-3 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+                        >
+                          Scan UPI QR &amp; Submit UTR
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1064,14 +1086,30 @@ export default function CustomerDashboardClient() {
         {tab === "orders" && (
           <div className="space-y-6">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-[#0B1F3A]">Order History &amp; Manual UPI</h2>
-              <p className="mt-1 text-xs text-slate-600">
-                Manual UPI ID:{" "}
-                <span className="font-mono font-bold text-[#0B1F3A]">
-                  {data.paymentConfig.upi_id}
-                </span>{" "}
-                ({data.paymentConfig.upi_payee_name})
-              </p>
+              <div className="flex flex-col gap-5 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
+                <div className="shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-2">
+                  <img
+                    src="/images/payment-upi-qr.jpg"
+                    alt="Scan UPI QR to pay"
+                    className="h-44 w-36 object-contain"
+                  />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-[#0B1F3A]">
+                    Scan UPI QR &amp; Order History
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-600">
+                    Scan this QR to pay via any UPI app, then submit your 12-digit UTR below.
+                  </p>
+                  <p className="mt-2 text-xs text-slate-700">
+                    Payee: <span className="font-bold">{data.paymentConfig.upi_payee_name}</span>{" "}
+                    • UPI ID:{" "}
+                    <span className="font-mono font-bold text-emerald-700">
+                      {data.paymentConfig.upi_id}
+                    </span>
+                  </p>
+                </div>
+              </div>
 
               <div className="mt-5 space-y-4">
                 {data.orders.map((ord) => (
@@ -1136,35 +1174,37 @@ export default function CustomerDashboardClient() {
               </div>
             </div>
 
-            {/* Upgrade Plan Options */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-base font-bold text-[#0B1F3A]">Upgrade or Add Plan</h3>
-              <div className="mt-4 grid gap-4 md:grid-cols-3">
-                {data.availablePlans.map((p) => (
-                  <div
-                    key={p.id}
-                    className="flex items-center justify-between rounded-2xl border border-slate-200 p-4"
-                  >
-                    <div>
-                      <p className="font-bold text-[#0B1F3A]">{p.name}</p>
-                      <p className="text-xs text-slate-500">
-                        {p.max_vehicles} vehicles • {p.max_contacts_per_vehicle} contacts
-                      </p>
-                      <p className="mt-1 text-sm font-extrabold text-emerald-700">
-                        {formatCurrencyINR(p.price_inr)}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleUpgradePlan(p.slug)}
-                      className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+            {/* Upgrade Plan Options (shown only when multiple plans are active) */}
+            {data.availablePlans.length > 1 && (
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h3 className="text-base font-bold text-[#0B1F3A]">Upgrade or Add Plan</h3>
+                <div className="mt-4 grid gap-4 md:grid-cols-3">
+                  {data.availablePlans.map((p) => (
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between rounded-2xl border border-slate-200 p-4"
                     >
-                      Order
-                    </button>
-                  </div>
-                ))}
+                      <div>
+                        <p className="font-bold text-[#0B1F3A]">{p.name}</p>
+                        <p className="text-xs text-slate-500">
+                          {p.max_vehicles} vehicles • {p.max_contacts_per_vehicle} contacts
+                        </p>
+                        <p className="mt-1 text-sm font-extrabold text-emerald-700">
+                          {formatCurrencyINR(p.price_inr)}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleUpgradePlan(p.slug)}
+                        className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                      >
+                        Order
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
 

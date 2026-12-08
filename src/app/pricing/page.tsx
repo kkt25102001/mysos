@@ -21,7 +21,7 @@ export default async function PricingPage() {
               Simple, One-Time Safety Plans
             </h1>
             <p className="mt-4 text-slate-600">
-              Pay manually via UPI (<span className="font-semibold text-[#0B1F3A]">{settings.upi_id}</span>) or Cash. No recurring fees or payment gateway surcharges.
+              Pay directly via UPI QR (<span className="font-semibold text-[#0B1F3A]">{settings.upi_id}</span>). No recurring fees or payment gateway charges.
             </p>
           </div>
 

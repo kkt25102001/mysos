@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { assertCsrf, jsonError, jsonOk } from "@/lib/api-helpers";
-import { getAdminSession } from "@/lib/auth";
+import { getAdminSession, hashPassword } from "@/lib/auth";
 import { execute, getDb, queryAll, queryOne } from "@/lib/db";
 
 export async function GET(
@@ -55,6 +55,7 @@ const patchSchema = z.object({
   state: z.string().trim().min(2).max(80).optional(),
   email: z.string().trim().email().optional().or(z.literal("")),
   is_blocked: z.boolean().optional(),
+  new_password: z.string().min(8).max(100).optional().or(z.literal("")),
 });
 
 export async function PATCH(
@@ -111,6 +112,15 @@ export async function PATCH(
         customerId,
       ]
     );
+
+    if (parsed.data.new_password && parsed.data.new_password.length >= 8) {
+      const pwHash = await hashPassword(parsed.data.new_password);
+      await execute(
+        db,
+        "UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?",
+        [pwHash, customerId]
+      );
+    }
 
     if (nextBlocked === 1) {
       await execute(
