@@ -9,8 +9,6 @@ import {
   CheckCircle2,
   Download,
   LogOut,
-  PackageCheck,
-  Printer,
   QrCode,
   RefreshCw,
   Search,
@@ -18,11 +16,10 @@ import {
   ShoppingBag,
   Users,
 } from "lucide-react";
-import AdminInventoryTab from "@/components/AdminInventoryTab";
 import QrDownloadButtons from "@/components/QrDownloadButtons";
 import { formatCurrencyINR, ORDER_STATUSES, ORDER_STATUS_LABELS } from "@/lib/constants";
 
-type AdminTab = "overview" | "inventory" | "customers" | "orders" | "qrs" | "cms";
+type AdminTab = "overview" | "customers" | "orders" | "qrs" | "cms";
 
 interface AdminOverview {
   admin: { id: number; username: string; full_name: string; role: string };
@@ -501,7 +498,6 @@ export default function AdminDashboardClient() {
           {(
             [
               { id: "overview", label: "Analytics & Logs", icon: BarChart3 },
-              { id: "inventory", label: "Sticker Inventory", icon: PackageCheck },
               { id: "orders", label: "Orders & Manual Payments", icon: ShoppingBag },
               { id: "qrs", label: "QR Management", icon: QrCode },
               { id: "customers", label: "Customers", icon: Users },
@@ -541,7 +537,7 @@ export default function AdminDashboardClient() {
         {/* OVERVIEW & ANALYTICS */}
         {tab === "overview" && (
           <div className="space-y-8">
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
               {[
                 { label: "Total Customers", val: a.total_customers },
                 { label: "Total Vehicles", val: a.total_vehicles },
@@ -652,20 +648,6 @@ export default function AdminDashboardClient() {
               </div>
             </div>
           </div>
-        )}
-
-        {/* STICKER INVENTORY */}
-        {tab === "inventory" && (
-          <AdminInventoryTab
-            csrfToken={overview.csrf_token}
-            orders={orders.map((o) => ({
-              id: o.id,
-              order_number: o.order_number,
-              customer_name: o.customer_name,
-              plan_name: o.plan_name,
-            }))}
-            onNotify={notify}
-          />
         )}
 
         {/* ORDERS & MANUAL PAYMENTS */}
@@ -816,7 +798,7 @@ export default function AdminDashboardClient() {
                     <img
                       src={qr.qr_data_url}
                       alt={qr.qr_uid}
-                      className="h-28 w-28 rounded-xl border border-slate-200 p-1"
+                      className="mx-auto h-32 w-32 rounded-xl border border-slate-200 p-1 sm:mx-0 sm:h-28 sm:w-28"
                     />
                     <div className="flex-1 space-y-2.5">
                       <QrDownloadButtons
@@ -851,12 +833,6 @@ export default function AdminDashboardClient() {
                         >
                           <RefreshCw className="h-3 w-3" /> Regenerate
                         </button>
-                        <Link
-                          href={`/admin/print/${qr.qr_uid}`}
-                          className="inline-flex items-center gap-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold text-[#0B1F3A]"
-                        >
-                          <Printer className="h-3 w-3" /> Print Sticker
-                        </Link>
                       </div>
                     </div>
                   </div>

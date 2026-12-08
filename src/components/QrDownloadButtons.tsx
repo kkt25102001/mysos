@@ -10,6 +10,7 @@ interface QrDownloadButtonsProps {
   vehicleModel: string;
   registrationNumber: string;
   compact?: boolean;
+  disabled?: boolean;
 }
 
 export default function QrDownloadButtons({
@@ -18,8 +19,10 @@ export default function QrDownloadButtons({
   vehicleModel,
   registrationNumber,
   compact = false,
+  disabled = false,
 }: QrDownloadButtonsProps) {
   async function handleDownloadPng() {
+    if (disabled || !qrUrl) return;
     const dataUrl = await QRCode.toDataURL(qrUrl, {
       width: 900,
       margin: 2,
@@ -27,10 +30,9 @@ export default function QrDownloadButtons({
       color: { dark: "#0B1F3A", light: "#FFFFFF" },
     });
 
-    // Render branded MYSOS self-print PNG card onto an offscreen canvas
     const canvas = document.createElement("canvas");
     canvas.width = 760;
-    canvas.height = 1000;
+    canvas.height = 940;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -39,7 +41,7 @@ export default function QrDownloadButtons({
 
     // Header bar
     ctx.fillStyle = "#0B1F3A";
-    ctx.fillRect(0, 0, canvas.width, 190);
+    ctx.fillRect(0, 0, canvas.width, 185);
 
     ctx.fillStyle = "#10B981";
     ctx.font = "bold 40px sans-serif";
@@ -56,31 +58,23 @@ export default function QrDownloadButtons({
 
     const img = new Image();
     img.onload = () => {
-      ctx.drawImage(img, 140, 220, 480, 480);
+      ctx.drawImage(img, 140, 215, 480, 480);
 
       ctx.fillStyle = "#0B1F3A";
-      ctx.font = "bold 28px monospace";
-      ctx.fillText(`QR ID: ${qrUid}`, canvas.width / 2, 745);
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillText(`${vehicleModel} • ${registrationNumber}`, canvas.width / 2, 745);
 
-      ctx.fillStyle = "#334155";
-      ctx.font = "600 24px sans-serif";
-      ctx.fillText(`${vehicleModel} • ${registrationNumber}`, canvas.width / 2, 795);
-
-      // Brand footer box
+      // Subtle Powered by footer
       ctx.fillStyle = "#F1F5F9";
-      ctx.fillRect(24, 835, canvas.width - 48, 130);
-
-      ctx.fillStyle = "#0B1F3A";
-      ctx.font = "bold 24px sans-serif";
-      ctx.fillText("MYSOS  •  Dwarka", canvas.width / 2, 882);
-
-      ctx.fillStyle = "#059669";
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillText("Contact: 9408924916", canvas.width / 2, 922);
+      ctx.fillRect(40, 795, canvas.width - 80, 95);
 
       ctx.fillStyle = "#475569";
-      ctx.font = "600 16px sans-serif";
-      ctx.fillText("Self-Print Emergency Card • No App Needed", canvas.width / 2, 952);
+      ctx.font = "600 18px sans-serif";
+      ctx.fillText("Powered by MYSOS - 9408924916", canvas.width / 2, 838);
+
+      ctx.fillStyle = "#059669";
+      ctx.font = "600 15px sans-serif";
+      ctx.fillText("No App Needed • Scan With Any Phone Camera", canvas.width / 2, 868);
 
       ctx.strokeStyle = "#CBD5E1";
       ctx.lineWidth = 6;
@@ -97,6 +91,7 @@ export default function QrDownloadButtons({
   }
 
   async function handleDownloadPdf() {
+    if (disabled || !qrUrl) return;
     const dataUrl = await QRCode.toDataURL(qrUrl, {
       width: 800,
       margin: 2,
@@ -110,7 +105,7 @@ export default function QrDownloadButtons({
     // Outer card border
     doc.setDrawColor(11, 31, 58);
     doc.setLineWidth(1);
-    doc.roundedRect(12, 12, pageW - 24, 185, 5, 5);
+    doc.roundedRect(12, 12, pageW - 24, 178, 5, 5);
 
     // Header box
     doc.setFillColor(11, 31, 58);
@@ -131,36 +126,25 @@ export default function QrDownloadButtons({
     doc.text("SCAN FOR FAMILY CONTACTS", pageW / 2, 42, { align: "center" });
 
     // QR Code image
-    doc.addImage(dataUrl, "PNG", (pageW - 84) / 2, 57, 84, 84);
+    doc.addImage(dataUrl, "PNG", (pageW - 86) / 2, 58, 86, 86);
 
-    // Vehicle & ID footer
-    doc.setTextColor(11, 31, 58);
-    doc.setFont("courier", "bold");
-    doc.setFontSize(13);
-    doc.text(`QR ID: ${qrUid}`, pageW / 2, 150, { align: "center" });
-
+    // Vehicle info
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.setTextColor(51, 65, 85);
-    doc.text(`${vehicleModel}  |  ${registrationNumber}`, pageW / 2, 159, { align: "center" });
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(10);
+    doc.setFontSize(12);
     doc.setTextColor(11, 31, 58);
-    doc.text("MYSOS  •  Contact: 9408924916  •  Location: Dwarka", pageW / 2, 171, {
-      align: "center",
-    });
+    doc.text(`${vehicleModel}  •  ${registrationNumber}`, pageW / 2, 156, { align: "center" });
 
+    // Subtle Powered by footer
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.5);
+    doc.setFontSize(9);
+    doc.setTextColor(71, 85, 105);
+    doc.text("Powered by MYSOS - 9408924916", pageW / 2, 171, { align: "center" });
+
+    doc.setFontSize(8);
     doc.setTextColor(5, 150, 105);
-    doc.text("Self-Print Vehicle Emergency Card • Point camera to scan", pageW / 2, 180, {
+    doc.text("No App Needed • Scan With Any Phone Camera", pageW / 2, 179, {
       align: "center",
     });
-
-    doc.setFontSize(7.5);
-    doc.setTextColor(100, 116, 139);
-    doc.text(qrUrl, pageW / 2, 189, { align: "center" });
 
     doc.save(`MYSOS-QR-${qrUid}.pdf`);
   }
@@ -169,16 +153,18 @@ export default function QrDownloadButtons({
     <div className={`flex flex-wrap gap-2 ${compact ? "" : "mt-3"}`}>
       <button
         type="button"
+        disabled={disabled}
         onClick={handleDownloadPng}
-        className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1F3A] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#132d52]"
+        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0B1F3A] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#132d52] disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
       >
         <Download className="h-3.5 w-3.5 text-emerald-400" />
         Download PNG
       </button>
       <button
         type="button"
+        disabled={disabled}
         onClick={handleDownloadPdf}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0B1F3A] transition hover:bg-slate-50"
+        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1F3A] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
       >
         <FileText className="h-3.5 w-3.5 text-emerald-600" />
         Download PDF

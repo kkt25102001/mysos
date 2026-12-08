@@ -18,7 +18,7 @@ export default function Footer() {
               and print it anytime—connecting emergency responders with family members in seconds.
             </p>
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" /> 9408924916 • Dwarka
+              <ShieldCheck className="h-3.5 w-3.5" /> Powered by MYSOS - 9408924916
             </div>
           </div>
 

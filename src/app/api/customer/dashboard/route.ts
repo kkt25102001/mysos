@@ -66,11 +66,11 @@ export async function GET(req: NextRequest) {
     const enrichedVehicles = await Promise.all(
       vehicles.map(async (v) => {
         const qr = qrCodes.find((q) => q.vehicle_id === v.id) || null;
-        const isActiveQr = qr?.status === "active";
+        const isUnlocked = Boolean(entitlement?.isPaymentVerified) && qr?.status === "active";
         let qrSvg = "";
         let qrDataUrl = "";
         let effectiveUrl = "";
-        if (qr && isActiveQr) {
+        if (qr && isUnlocked) {
           effectiveUrl = buildPublicQrUrl(qr.qr_uid, getRequestOrigin(req));
           qrSvg = await generateQrSvg(effectiveUrl);
           qrDataUrl = await generateQrDataUrl(effectiveUrl);
@@ -81,7 +81,7 @@ export async function GET(req: NextRequest) {
           qr: qr
             ? {
                 id: qr.id,
-                qr_uid: isActiveQr ? qr.qr_uid : null,
+                qr_uid: isUnlocked ? qr.qr_uid : null,
                 vehicle_id: qr.vehicle_id,
                 status: qr.status,
                 activated_at: qr.activated_at,

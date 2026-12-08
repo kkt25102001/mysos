@@ -66,18 +66,18 @@ export default async function HomePage() {
                 </Link>
               </div>
 
-              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-slate-200 pt-8 sm:max-w-lg">
+              <div className="mt-10 grid grid-cols-3 gap-3 border-t border-slate-200 pt-8 text-center sm:max-w-lg sm:gap-4 sm:text-left">
                 <div>
-                  <p className="text-2xl font-extrabold text-[#0B1F3A]">0 Apps</p>
-                  <p className="text-xs text-slate-500">Works in any camera</p>
+                  <p className="text-xl font-extrabold text-[#0B1F3A] sm:text-2xl">0 Apps</p>
+                  <p className="text-[11px] text-slate-500 sm:text-xs">Works in any camera</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold text-emerald-600">5 Contacts</p>
-                  <p className="text-xs text-slate-500">Priority family calling</p>
+                  <p className="text-xl font-extrabold text-emerald-600 sm:text-2xl">2 Contacts</p>
+                  <p className="text-[11px] text-slate-500 sm:text-xs">Priority family calling</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold text-[#0B1F3A]">100%</p>
-                  <p className="text-xs text-slate-500">Privacy-controlled</p>
+                  <p className="text-xl font-extrabold text-[#0B1F3A] sm:text-2xl">100%</p>
+                  <p className="text-[11px] text-slate-500 sm:text-xs">Privacy-controlled</p>
                 </div>
               </div>
             </div>

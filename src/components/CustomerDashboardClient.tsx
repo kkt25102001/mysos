@@ -497,7 +497,7 @@ export default function CustomerDashboardClient() {
         {tab === "overview" && (
           <div className="space-y-8">
             {/* KPI Cards */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               <div className="rounded-2xl border border-slate-200 bg-white p-5">
                 <p className="text-xs font-semibold uppercase text-slate-500">Current Plan</p>
                 <p className="mt-1 text-2xl font-extrabold text-[#0B1F3A]">
@@ -585,18 +585,18 @@ export default function CustomerDashboardClient() {
                     </span>
                   </div>
 
-                  {v.qr && v.qr.status === "active" && v.qr.qr_uid ? (
+                  {data.entitlement?.isPaymentVerified && v.qr && v.qr.status === "active" && v.qr.qr_uid ? (
                     <div className="mt-5 flex flex-col gap-5 border-t border-slate-100 pt-5 sm:flex-row sm:items-center">
-                      <div className="shrink-0 rounded-2xl border border-slate-200 bg-white p-2.5">
+                      <div className="mx-auto shrink-0 rounded-2xl border border-slate-200 bg-white p-2.5 sm:mx-0">
                         <img
                           src={v.qr.qr_data_url}
-                          alt={`QR ${v.qr.qr_uid}`}
-                          className="h-36 w-36"
+                          alt="Vehicle Emergency QR"
+                          className="h-40 w-40 sm:h-36 sm:w-36"
                         />
                       </div>
-                      <div className="flex-1">
-                        <p className="font-mono text-sm font-bold text-[#0B1F3A]">
-                          QR ID: {v.qr.qr_uid}
+                      <div className="flex-1 text-center sm:text-left">
+                        <p className="text-sm font-bold text-[#0B1F3A]">
+                          Active MYSOS Emergency Card
                         </p>
                         <p className="mt-1 break-all text-xs text-slate-500">{v.qr.qr_url}</p>
 
@@ -607,7 +607,7 @@ export default function CustomerDashboardClient() {
                           registrationNumber={v.registration_number}
                         />
 
-                        <div className="mt-3 flex flex-wrap gap-3">
+                        <div className="mt-3 flex flex-wrap justify-center gap-3 sm:justify-start">
                           <Link
                             href={`/e/${v.qr.qr_uid}`}
                             target="_blank"
@@ -638,13 +638,22 @@ export default function CustomerDashboardClient() {
                       <p className="mt-1 text-xs text-amber-800">
                         {v.qr?.status === "inactive"
                           ? "Please contact MYSOS support at 9408924916 for reactivation."
-                          : "Your emergency QR card (PNG & PDF download) will unlock here automatically as soon as Admin verifies your UPI payment."}
+                          : "Once Admin verifies your UPI payment, your MYSOS QR code will appear here and download buttons will be enabled."}
                       </p>
+
+                      <QrDownloadButtons
+                        qrUid="locked"
+                        qrUrl=""
+                        vehicleModel={v.model}
+                        registrationNumber={v.registration_number}
+                        disabled
+                      />
+
                       {v.qr?.status !== "inactive" && (
                         <button
                           type="button"
                           onClick={() => setTab("orders")}
-                          className="mt-3 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+                          className="mt-3 w-full rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-700 sm:w-auto"
                         >
                           Scan UPI QR &amp; Submit UTR
                         </button>
@@ -1150,7 +1159,7 @@ export default function CustomerDashboardClient() {
                     )}
 
                     {ord.payment_status !== "paid" && ord.payment_method === "upi" && (
-                      <div className="mt-3 flex flex-wrap gap-2">
+                      <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                         <input
                           type="text"
                           value={txRefs[ord.id] ?? ord.transaction_ref ?? ""}
@@ -1158,12 +1167,12 @@ export default function CustomerDashboardClient() {
                             setTxRefs((prev) => ({ ...prev, [ord.id]: e.target.value }))
                           }
                           placeholder="Enter UPI UTR / Transaction Reference"
-                          className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                          className="w-full flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
                         />
                         <button
                           type="button"
                           onClick={() => handleSubmitTxRef(ord.id)}
-                          className="rounded-xl bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#132d52]"
+                          className="w-full rounded-xl bg-[#0B1F3A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#132d52] sm:w-auto"
                         >
                           Submit Payment Ref
                         </button>
