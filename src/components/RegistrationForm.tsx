@@ -50,7 +50,7 @@ export default function RegistrationForm({
     [plans, selectedPlanSlug]
   );
 
-  const maxContacts = selectedPlan?.max_contacts_per_vehicle ?? 5;
+  const maxContacts = selectedPlan?.max_contacts_per_vehicle ?? 2;
 
   const [account, setAccount] = useState({
     full_name: "",
@@ -508,9 +508,9 @@ export default function RegistrationForm({
                   onChange={(e) => updateContact(idx, { priority: Number(e.target.value) })}
                   className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-red-600"
                 >
-                  {[1, 2, 3, 4, 5].map((p) => (
+                  {Array.from({ length: maxContacts }, (_, i) => i + 1).map((p) => (
                     <option key={p} value={p}>
-                      Priority {p}
+                      {p === 1 ? "Priority 1 (Primary)" : p === 2 ? "Priority 2 (Secondary)" : `Priority ${p}`}
                     </option>
                   ))}
                 </select>

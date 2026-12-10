@@ -84,6 +84,40 @@ export async function ensureSeeded(): Promise<void> {
           );
         }
       }
+
+      // One-time idempotent migration for updated 1-vehicle / 2-contact / private-scan FAQs
+      const v5Flag = await queryOne<{ setting_value: string }>(
+        db,
+        "SELECT setting_value FROM website_settings WHERE setting_key = 'seed_alertride_v5'"
+      );
+
+      if (!v5Flag) {
+        await execute(
+          db,
+          `UPDATE faqs
+           SET answer = 'Never. Passwords, emails, phone numbers, and family contact names are never exposed on public QR scans—scanners only see Primary Number and Secondary Number call/WhatsApp buttons, plus whichever vehicle details you allow.'
+           WHERE id = 3`
+        );
+        await execute(
+          db,
+          `UPDATE faqs
+           SET answer = 'Register your vehicle with up to 2 emergency contacts and pay ₹349 via UPI or Cash. Once our admin verifies your payment, your unique AlertRide QR code is activated and ready for instant PNG/PDF download.'
+           WHERE id = 4`
+        );
+        await execute(
+          db,
+          `UPDATE faqs
+           SET question = 'How many vehicles and emergency contacts does the plan include?',
+               answer = 'The AlertRide SMART QR plan (₹349) covers 1 vehicle with up to 2 prioritized emergency contacts (Primary & Secondary), editable anytime from your Customer Dashboard.'
+           WHERE id = 5`
+        );
+        await execute(
+          db,
+          `INSERT INTO website_settings (setting_key, setting_value, updated_at)
+           VALUES ('seed_alertride_v5', '1', datetime('now'))
+           ON CONFLICT(setting_key) DO UPDATE SET setting_value = excluded.setting_value, updated_at = datetime('now')`
+        );
+      }
     })();
   }
 

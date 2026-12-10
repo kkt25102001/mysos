@@ -5,8 +5,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   Droplets,
-  Eye,
-  EyeOff,
   Flag,
   MapPin,
   MessageCircle,
@@ -16,11 +14,9 @@ import {
 } from "lucide-react";
 
 interface PublicContact {
-  name: string;
-  relationship: string;
   priority: number;
+  label: string;
   call_number: string | null;
-  masked_number: string;
   whatsapp_enabled: boolean;
 }
 
@@ -34,7 +30,6 @@ interface PublicProfileProps {
   state: string | null;
   bloodGroup: string | null;
   emergencyInstructions: string | null;
-  defaultMaskDigits: boolean;
   showPhoneNumbers: boolean;
   contacts: PublicContact[];
   disclaimer: string;
@@ -47,7 +42,6 @@ function formatWhatsAppNumber(phone: string): string {
 }
 
 export default function PublicEmergencyClient(props: PublicProfileProps) {
-  const [hideDigits, setHideDigits] = useState<boolean>(props.defaultMaskDigits);
   const [showReportModal, setShowReportModal] = useState(false);
   const [reportForm, setReportForm] = useState({
     report_type: "damaged" as "damaged" | "incorrect" | "unresponsive" | "other",
@@ -178,31 +172,13 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
 
         {/* Emergency Contacts Card */}
         <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-md">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <h2 className="text-base font-extrabold text-[#0B1F3A]">
-                Family Emergency Contacts
-              </h2>
-              <p className="text-xs text-slate-500">Tap Call to dial immediately</p>
-            </div>
-
-            {props.showPhoneNumbers && !props.defaultMaskDigits && (
-              <button
-                type="button"
-                onClick={() => setHideDigits((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                {hideDigits ? (
-                  <>
-                    <Eye className="h-3.5 w-3.5" /> Show Numbers
-                  </>
-                ) : (
-                  <>
-                    <EyeOff className="h-3.5 w-3.5" /> Hide Numbers
-                  </>
-                )}
-              </button>
-            )}
+          <div>
+            <h2 className="text-base font-extrabold text-[#0B1F3A]">
+              Emergency Contacts
+            </h2>
+            <p className="text-xs text-slate-500">
+              Tap Call Now or WhatsApp to connect immediately
+            </p>
           </div>
 
           <div className="mt-4 space-y-3">
@@ -211,24 +187,19 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
                 key={idx}
                 className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
               >
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <div>
                     <span className="inline-block rounded-md bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase text-red-800">
-                      Priority {c.priority}
+                      {idx === 0 ? "Primary" : idx === 1 ? "Secondary" : `Priority ${c.priority}`}
                     </span>
-                    <h3 className="mt-1 text-base font-bold text-[#0B1F3A]">{c.name}</h3>
-                    <p className="text-xs font-medium text-slate-600">{c.relationship}</p>
+                    <h3 className="mt-1 text-base font-bold text-[#0B1F3A]">{c.label}</h3>
                   </div>
-                  <p className="font-mono text-sm font-bold text-slate-700">
-                    {!props.showPhoneNumbers
-                      ? "Private"
-                      : hideDigits
-                      ? c.masked_number
-                      : c.call_number}
-                  </p>
+                  <span className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500 ring-1 ring-slate-200">
+                    {props.showPhoneNumbers ? "Number Hidden" : "Private"}
+                  </span>
                 </div>
 
-                {props.showPhoneNumbers && c.call_number && (
+                {props.showPhoneNumbers && c.call_number ? (
                   <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <a
                       href={`tel:${c.call_number}`}
@@ -252,6 +223,10 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
                       </a>
                     )}
                   </div>
+                ) : (
+                  <p className="mt-2 text-xs text-slate-500">
+                    Direct calling has been disabled by the vehicle owner.
+                  </p>
                 )}
               </div>
             ))}

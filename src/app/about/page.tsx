@@ -50,10 +50,10 @@ export default function AboutPage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600">
                 <Users className="h-6 w-6" />
               </div>
-              <h2 className="mt-5 text-xl font-bold text-[#0B1F3A]">Made For Families</h2>
+              <h2 className="mt-5 text-xl font-bold text-[#0B1F3A]">Instant Family Alerts</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Protect a single car or manage up to 3 family vehicles from one dashboard with
-                prioritized contacts and instant scan notifications.
+                Protect your vehicle with one permanent QR sticker, Primary &amp; Secondary
+                contacts, and instant scan logs from one clean dashboard.
               </p>
             </div>
           </div>

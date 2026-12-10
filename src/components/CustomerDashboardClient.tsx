@@ -689,13 +689,16 @@ export default function CustomerDashboardClient() {
                   <Plus className="h-4 w-4" /> Add Vehicle
                 </button>
               ) : (
-                data.entitlement?.plan.slug !== "family" && (
+                data.availablePlans.some((p) => p.max_vehicles > maxVehicles) && (
                   <button
                     type="button"
-                    onClick={() => handleUpgradePlan("family")}
+                    onClick={() => {
+                      const nextPlan = data.availablePlans.find((p) => p.max_vehicles > maxVehicles);
+                      if (nextPlan) handleUpgradePlan(nextPlan.slug);
+                    }}
                     className="rounded-xl bg-[#0B1F3A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#132d52]"
                   >
-                    Upgrade to Family Plan (3 Vehicles)
+                    Upgrade Vehicle Plan
                   </button>
                 )
               )}
@@ -1033,9 +1036,13 @@ export default function CustomerDashboardClient() {
                             }
                             className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:col-span-2"
                           >
-                            {[1, 2, 3, 4, 5].map((p) => (
+                            {Array.from({ length: maxContacts }, (_, i) => i + 1).map((p) => (
                               <option key={p} value={p}>
-                                Priority {p}
+                                {p === 1
+                                  ? "Priority 1 (Primary)"
+                                  : p === 2
+                                  ? "Priority 2 (Secondary)"
+                                  : `Priority ${p}`}
                               </option>
                             ))}
                           </select>

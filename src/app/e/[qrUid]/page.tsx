@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { ShieldAlert } from "lucide-react";
 import PublicEmergencyClient from "@/components/PublicEmergencyClient";
 import StickerActivationClient from "@/components/StickerActivationClient";
-import { maskPhoneNumber, parseDeviceType } from "@/lib/constants";
+import { parseDeviceType } from "@/lib/constants";
 import { execute, getDb, queryAll, queryOne } from "@/lib/db";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { ensureSeeded } from "@/lib/seed";
@@ -195,14 +195,16 @@ export default async function PublicEmergencyProfilePage({
       state={row.show_city_state ? row.state : null}
       bloodGroup={row.show_blood_group ? row.blood_group : null}
       emergencyInstructions={row.emergency_instructions}
-      defaultMaskDigits={row.mask_phone_digits === 1}
       showPhoneNumbers={row.show_phone_numbers === 1}
-      contacts={contacts.map((c) => ({
-        name: c.name,
-        relationship: c.relationship,
+      contacts={contacts.map((c, idx) => ({
         priority: c.priority,
+        label:
+          idx === 0
+            ? "Primary Number"
+            : idx === 1
+            ? "Secondary Number"
+            : `Emergency Contact #${idx + 1}`,
         call_number: row.show_phone_numbers ? c.mobile : null,
-        masked_number: maskPhoneNumber(c.mobile),
         whatsapp_enabled:
           row.show_phone_numbers === 1 &&
           row.show_whatsapp_buttons === 1 &&

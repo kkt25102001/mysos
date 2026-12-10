@@ -26,7 +26,7 @@ export default async function RegisterPage({
               Get Your AlertRide Emergency QR
             </h1>
             <p className="mt-2 text-sm text-slate-600">
-              Register your car, configure up to 5 emergency family contacts, and submit your manual
+              Register your car, configure up to 2 emergency contacts (Primary &amp; Secondary), and submit your manual
               UPI or cash order.
             </p>
           </div>

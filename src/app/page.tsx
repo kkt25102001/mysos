@@ -110,7 +110,7 @@ export default async function HomePage() {
                   step: "01",
                   icon: CarFront,
                   title: "Register Vehicle & Family",
-                  desc: "Add your car details, up to 5 prioritized emergency contacts, and choose exactly what information is visible publicly.",
+                  desc: "Add your car details, up to 2 prioritized emergency contacts (Primary & Secondary), and choose exactly what information is visible publicly.",
                 },
                 {
                   step: "02",

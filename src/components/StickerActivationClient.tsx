@@ -386,9 +386,9 @@ export default function StickerActivationClient({
                 <div className="space-y-3 border-t border-slate-200 pt-5">
                   <div className="flex items-center justify-between">
                     <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
-                      <PhoneCall className="h-4 w-4 text-emerald-600" /> Emergency Contacts (1–5)
+                      <PhoneCall className="h-4 w-4 text-red-600" /> Emergency Contacts (Up to 2)
                     </p>
-                    {contacts.length < 5 && (
+                    {contacts.length < 2 && (
                       <button
                         type="button"
                         onClick={() =>
@@ -452,7 +452,9 @@ export default function StickerActivationClient({
                         className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs sm:col-span-3"
                       />
                       <div className="flex items-center justify-between sm:col-span-2">
-                        <span className="text-xs font-semibold text-slate-500">#{c.priority}</span>
+                        <span className="text-xs font-semibold text-slate-500">
+                          {c.priority === 1 ? "Primary" : c.priority === 2 ? "Secondary" : `#${c.priority}`}
+                        </span>
                         {contacts.length > 1 && (
                           <button
                             type="button"

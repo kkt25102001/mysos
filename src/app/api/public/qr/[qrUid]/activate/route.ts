@@ -38,7 +38,7 @@ const baseActivationSchema = z.object({
   vehicle_type: z.string().trim().min(2).max(40),
   blood_group: z.string().trim().max(10).optional().or(z.literal("")),
   emergency_instructions: z.string().trim().max(300).optional().or(z.literal("")),
-  contacts: z.array(emergencyContactInputSchema).min(1).max(5),
+  contacts: z.array(emergencyContactInputSchema).min(1).max(2),
   visibility: visibilitySettingsSchema.optional(),
 });
 
@@ -196,13 +196,13 @@ export async function POST(
         ]
       );
 
-      // Give pre-printed sticker purchaser a verified entitlement record so dashboard shows 5-contact capability
+      // Give pre-printed sticker purchaser a verified entitlement record on the active AlertRide ₹349 plan
       if (!sticker.assigned_order_id) {
-        const premiumPlan = await queryOne<{ id: number; price_inr: number }>(
+        const activePlan = await queryOne<{ id: number; price_inr: number }>(
           db,
-          "SELECT id, price_inr FROM plans WHERE slug = 'premium' LIMIT 1"
+          "SELECT id, price_inr FROM plans WHERE is_active = 1 ORDER BY price_inr ASC LIMIT 1"
         );
-        if (premiumPlan) {
+        if (activePlan) {
           const orderNum = `SEQ-STK-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
           const oRes = await execute(
             db,
@@ -210,13 +210,13 @@ export async function POST(
                order_number, user_id, plan_id, subtotal_amount, discount_amount, total_amount,
                payment_method, order_status, shipping_city, shipping_state, admin_notes
              ) VALUES (?, ?, ?, ?, 0, ?, 'cash', 'delivered', ?, ?, 'Activated via pre-printed physical sticker')`,
-            [orderNum, userId, premiumPlan.id, premiumPlan.price_inr, premiumPlan.price_inr, data.city, data.state]
+            [orderNum, userId, activePlan.id, activePlan.price_inr, activePlan.price_inr, data.city, data.state]
           );
           await execute(
             db,
             `INSERT INTO payments (order_id, user_id, amount, method, payment_status, transaction_ref, verified_at)
              VALUES (?, ?, ?, 'cash', 'paid', ?, datetime('now'))`,
-            [oRes.last_row_id!, userId, premiumPlan.price_inr, `STICKER-${qrUid}`]
+            [oRes.last_row_id!, userId, activePlan.price_inr, `STICKER-${qrUid}`]
           );
         }
       }

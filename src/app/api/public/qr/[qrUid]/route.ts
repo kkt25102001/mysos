@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { jsonError, jsonOk } from "@/lib/api-helpers";
-import { maskPhoneNumber, parseDeviceType } from "@/lib/constants";
+import { parseDeviceType } from "@/lib/constants";
 import { execute, getDb, queryAll, queryOne } from "@/lib/db";
 import { checkRateLimit, getClientIp, hashIp } from "@/lib/rate-limit";
 import { ensureSeeded } from "@/lib/seed";
@@ -117,16 +117,15 @@ export async function GET(
       state: row.show_city_state ? row.state : null,
       blood_group: row.show_blood_group ? row.blood_group : null,
       emergency_instructions: row.emergency_instructions,
-      contacts: contacts.map((c) => ({
-        name: c.name,
-        relationship: c.relationship,
+      contacts: contacts.map((c, idx) => ({
         priority: c.priority,
+        label:
+          idx === 0
+            ? "Primary Number"
+            : idx === 1
+            ? "Secondary Number"
+            : `Emergency Contact #${idx + 1}`,
         call_number: row.show_phone_numbers ? c.mobile : null,
-        display_number: !row.show_phone_numbers
-          ? "Hidden by owner"
-          : row.mask_phone_digits
-          ? maskPhoneNumber(c.mobile)
-          : c.mobile,
         whatsapp_enabled:
           row.show_phone_numbers === 1 &&
           row.show_whatsapp_buttons === 1 &&

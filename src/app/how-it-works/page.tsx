@@ -9,9 +9,9 @@ export default function HowItWorksPage() {
       num: "01",
       icon: UserPlus,
       title: "Register Your Vehicle & Priority Contacts",
-      desc: "Fill out your profile, car registration number, model, optional blood group, and up to 5 emergency family contacts ranked by priority.",
+      desc: "Fill out your profile, car registration number, model, optional blood group, and up to 2 emergency family contacts (Primary & Secondary).",
       points: [
-        "Choose Basic, Premium, or Family plan",
+        "Single all-in-one ₹349 AlertRide SMART QR plan",
         "Set privacy visibility toggles & phone masking",
         "Submit manual UPI transaction reference or cash order",
       ],
