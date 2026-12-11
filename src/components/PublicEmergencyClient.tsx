@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 
 interface PublicContact {
+  name: string;
+  relationship: string;
   priority: number;
   label: string;
   call_number: string | null;
@@ -190,9 +192,10 @@ export default function PublicEmergencyClient(props: PublicProfileProps) {
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <span className="inline-block rounded-md bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase text-red-800">
-                      {idx === 0 ? "Primary" : idx === 1 ? "Secondary" : `Priority ${c.priority}`}
+                      {c.label}
                     </span>
-                    <h3 className="mt-1 text-base font-bold text-[#0B1F3A]">{c.label}</h3>
+                    <h3 className="mt-1 text-base font-bold text-[#0B1F3A]">{c.name}</h3>
+                    <p className="text-xs font-medium text-slate-600">{c.relationship}</p>
                   </div>
                   <span className="rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500 ring-1 ring-slate-200">
                     {props.showPhoneNumbers ? "Number Hidden" : "Private"}

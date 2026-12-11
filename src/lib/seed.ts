@@ -118,6 +118,27 @@ export async function ensureSeeded(): Promise<void> {
            ON CONFLICT(setting_key) DO UPDATE SET setting_value = excluded.setting_value, updated_at = datetime('now')`
         );
       }
+
+      // One-time idempotent migration for FAQ #3 reflecting name + Primary/Secondary hidden-number display
+      const v6Flag = await queryOne<{ setting_value: string }>(
+        db,
+        "SELECT setting_value FROM website_settings WHERE setting_key = 'seed_alertride_v6'"
+      );
+
+      if (!v6Flag) {
+        await execute(
+          db,
+          `UPDATE faqs
+           SET answer = 'Never. Passwords, emails, and raw phone numbers are never exposed on public QR scans—scanners only see each contact name with Primary Number / Secondary Number call & WhatsApp buttons, plus whichever vehicle details you allow.'
+           WHERE id = 3`
+        );
+        await execute(
+          db,
+          `INSERT INTO website_settings (setting_key, setting_value, updated_at)
+           VALUES ('seed_alertride_v6', '1', datetime('now'))
+           ON CONFLICT(setting_key) DO UPDATE SET setting_value = excluded.setting_value, updated_at = datetime('now')`
+        );
+      }
     })();
   }
 

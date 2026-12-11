@@ -165,7 +165,7 @@ async function run() {
   assert.equal(activeQr.contacts.length, 2);
   assert.equal(activeQr.contacts[0].label, "Primary Number");
   assert.equal(activeQr.contacts[1].label, "Secondary Number");
-  assert.equal(activeQr.contacts[0].name, undefined, "Family contact name must not be exposed on scan");
+  assert.equal(activeQr.contacts[0].name, "Spouse One", "Contact name should be shown with Primary Number");
   assert.equal(activeQr.contacts[0].display_number, undefined, "Raw/masked number must not be exposed on scan");
 
   // 9. Cleanup

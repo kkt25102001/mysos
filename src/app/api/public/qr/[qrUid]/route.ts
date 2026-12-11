@@ -118,6 +118,8 @@ export async function GET(
       blood_group: row.show_blood_group ? row.blood_group : null,
       emergency_instructions: row.emergency_instructions,
       contacts: contacts.map((c, idx) => ({
+        name: c.name,
+        relationship: c.relationship,
         priority: c.priority,
         label:
           idx === 0

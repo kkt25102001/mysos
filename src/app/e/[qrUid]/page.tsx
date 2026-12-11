@@ -197,6 +197,8 @@ export default async function PublicEmergencyProfilePage({
       emergencyInstructions={row.emergency_instructions}
       showPhoneNumbers={row.show_phone_numbers === 1}
       contacts={contacts.map((c, idx) => ({
+        name: c.name,
+        relationship: c.relationship,
         priority: c.priority,
         label:
           idx === 0

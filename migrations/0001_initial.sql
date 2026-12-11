@@ -311,7 +311,7 @@ INSERT OR IGNORE INTO faqs (id, question, answer, sort_order, is_published)
 VALUES
   (1, 'Do people need an app or login to scan my car QR sticker?', 'No. Any smartphone camera or standard QR scanner opens your public emergency profile directly in the mobile browser with zero login required.', 1, 1),
   (2, 'What happens if I change my family emergency phone numbers later?', 'Your QR sticker URL stays permanently the same. Update your contacts anytime from your Customer Dashboard and the scanned page updates immediately.', 2, 1),
-  (3, 'Is my personal email, password, or private data exposed on scan?', 'Never. Passwords, emails, phone numbers, and family contact names are never exposed on public QR scans—scanners only see Primary Number and Secondary Number call/WhatsApp buttons, plus whichever vehicle details you allow.', 3, 1),
+  (3, 'Is my personal email, password, or private data exposed on scan?', 'Never. Passwords, emails, and raw phone numbers are never exposed on public QR scans—scanners only see each contact name with Primary Number / Secondary Number call & WhatsApp buttons, plus whichever vehicle details you allow.', 3, 1),
   (4, 'How does payment and QR activation work?', 'Register your vehicle with up to 2 emergency contacts and pay ₹349 via UPI or Cash. Once our admin verifies your payment, your unique AlertRide QR code is activated and ready for instant PNG/PDF download.', 4, 1),
   (5, 'How many vehicles and emergency contacts does the plan include?', 'The AlertRide SMART QR plan (₹349) covers 1 vehicle with up to 2 prioritized emergency contacts (Primary & Secondary), editable anytime from your Customer Dashboard.', 5, 1);
 

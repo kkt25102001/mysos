@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-1">
-            <Link href="/" className="inline-block">
+            <Link href="/#top" className="inline-block">
               <BrandLogo variant="dark" size="md" />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
@@ -22,30 +22,35 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Platform</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Explore</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-red-400">
+                <Link href="/#top" className="hover:text-red-400">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/how-it-works" className="hover:text-red-400">
-                  How It Works
+                <Link href="/#how-it-works" className="hover:text-red-400">
+                  How to Use
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-red-400">
-                  Pricing Plans
+                <Link href="/#features" className="hover:text-red-400">
+                  Features &amp; Privacy
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-red-400">
+                <Link href="/#pricing" className="hover:text-red-400">
+                  ₹349 Safety Plan
+                </Link>
+              </li>
+              <li>
+                <Link href="/#about" className="hover:text-red-400">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-red-400">
+                <Link href="/#faq" className="hover:text-red-400">
                   FAQ
                 </Link>
               </li>
@@ -71,7 +76,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-red-400">
+                <Link href="/#contact" className="hover:text-red-400">
                   Contact Support
                 </Link>
               </li>

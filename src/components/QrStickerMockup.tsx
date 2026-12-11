@@ -10,8 +10,8 @@ export default function QrStickerMockup() {
   useEffect(() => {
     const sampleUrl =
       typeof window !== "undefined"
-        ? `${window.location.origin}/how-it-works`
-        : "https://alertride.in/how-it-works";
+        ? `${window.location.origin}/#how-it-works`
+        : "https://alertride.in/#how-it-works";
 
     QRCode.toDataURL(sampleUrl, {
       width: 220,
